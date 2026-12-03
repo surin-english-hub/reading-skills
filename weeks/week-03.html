@@ -51,9 +51,34 @@
 .listen { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); background: #FCFAF5; align-items: center; }
 .listen button { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: 600 15px Prompt; cursor: pointer; }
 .listen button.main { background: var(--navy); color: #fff; }
-#wb > div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted #D9C9A8; padding: 6px 0; font-size: 16px; }
+#wb > div { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; border-bottom: 1px dotted #D9C9A8; padding: 8px 0; font-size: 16px; }
 #wb b { color: var(--orange); }
-#wb span { text-align: right; }
+#wb .pos { font-size: 13px; color: var(--muted); font-weight: 400; }
+#wb .ipa, .fc .ipa { font-family: "Noto Sans", "Segoe UI", Arial, sans-serif; font-size: 15px; color: var(--navy); }
+#wb .th { font-size: 13.5px; }
+#wb .mean { text-align: right; }
+.say-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--navy); background: #fff; color: var(--navy); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.say-btn svg { width: 20px; height: 20px; }
+.say-btn:active { background: var(--t-gold); }
+/* flashcards */
+.fc { display: block; width: 100%; min-height: 250px; margin: 12px 0; padding: 22px 18px; border-radius: 20px; border: 0; cursor: pointer; text-align: center; font: inherit; color: inherit; }
+.fc.front { background: var(--navy); color: #fff; box-shadow: 0 6px 0 #0F1628; }
+.fc.back { background: #fff; border: 3px solid var(--gold); box-shadow: 0 6px 0 var(--t-gold); }
+.fc .w { font: 700 clamp(34px, 10vw, 48px) Prompt; line-height: 1.1; }
+.fc.front .ipa { color: #E6E9F0; font-size: 18px; margin-top: 8px; }
+.fc.front .th { color: #C9CFDD; }
+.fc .hint { margin-top: 18px; font-size: 14px; opacity: .8; }
+.fc .m { font: 700 clamp(28px, 8vw, 38px) Prompt; color: var(--orange); }
+.fc .ex { margin-top: 12px; font-size: 17px; text-align: left; background: var(--cream); border-radius: 12px; padding: 10px 14px; }
+.fc .ex b { color: var(--orange); }
+.fcbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.fcbar button { min-height: 48px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: 600 15px Prompt; cursor: pointer; }
+.fcbar .know { background: var(--green); border-color: var(--green); color: #fff; }
+.fcbar .again { border-color: var(--orange); color: var(--orange); }
+.fcmeta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font: 600 15px Prompt; margin-top: 10px; }
+.dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.dots span { width: 12px; height: 12px; border-radius: 50%; background: #E3DCCB; }
+.dots .k { background: var(--green); } .dots .cur { outline: 2px solid var(--navy); outline-offset: 2px; }
 /* practice */
 .act { background: #fff; border: 1.5px solid var(--line); border-radius: var(--r); padding: 18px; margin-top: 18px; }
 .prog { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; font: 600 15px Prompt; }
@@ -213,7 +238,7 @@
         </div>
       </article>
       <div>
-        <div class="box warm wb" style="margin-top:0"><h3>Word bank</h3><span class="th" style="margin-bottom:6px">คำศัพท์สำคัญ</span><div id="wb"></div></div>
+        <div class="box warm wb" style="margin-top:0"><h3>Word bank</h3><span class="th" style="margin-bottom:6px">คำศัพท์สำคัญ · แตะ 🔊 เพื่อฟังเสียง</span><div id="wb"></div><a class="btn" href="#cards" style="margin-top:12px;width:100%">Practise with flashcards →</a></div>
         <div class="box research"><h3>Word Detective</h3><p>Use clues to guess <b>chief</b>, <b>provincial</b> and <b>stadium</b>. Remember D · S · O · E · W from Unit 1.</p><span class="th">ใช้คำใบ้ในประโยคเดาความหมาย</span></div>
         <div class="box over"><h3>Kuy (กูย)</h3><p>The Kuy are also called the Suai (ส่วย). Many Kuy families in Surin raise elephants.</p></div>
         <p class="note" style="margin-top:14px">Text written for this course from surinelephantshow.com and the Facebook page Surin Movement. Names in English are not official spellings.</p>
@@ -229,6 +254,27 @@
     <p class="lead">Two short activities. About 5 minutes. Tap an answer to see why.<span class="th">กิจกรรมสั้น 2 ชุด ประมาณ 5 นาที แตะคำตอบเพื่อดูคำอธิบาย ไม่เก็บคะแนน ฝึกได้หลายครั้ง</span></p>
     <div class="act" id="act1"></div>
     <div class="act" id="act2"></div>
+    <div class="act" id="cards" aria-labelledby="fch">
+      <div class="say"><span class="av" data-who="ploy" data-mood="talk" style="width:52px;height:52px"></span><div><h3 id="fch">Activity 3 · Word cards</h3><span class="th">กิจกรรม 3 · บัตรคำศัพท์ 8 คำจาก Reading A · แตะบัตรเพื่อพลิก</span></div></div>
+      <div class="fcmeta"><span id="fcPos">Card 1 / 8</span><span id="fcKnown">✓ I know: 0 / 8</span></div>
+      <button type="button" class="fc front" id="fc" aria-live="polite"></button>
+      <div class="fcbar">
+        <button type="button" id="fcPrev" aria-label="Previous card">◀ Back</button>
+        <button type="button" id="fcSay">🔊 Listen</button>
+        <button type="button" id="fcNext" aria-label="Next card">Next ▶</button>
+      </div>
+      <div class="fcbar" style="margin-top:8px">
+        <button type="button" class="again" id="fcAgain">↻ Again</button>
+        <button type="button" class="know" id="fcKnow">✓ I know it</button>
+      </div>
+      <div class="dots" id="fcDots" aria-hidden="true"></div>
+      <div class="fcbar" style="margin-top:14px">
+        <button type="button" id="fcSide">Start with: English</button>
+        <button type="button" id="fcShuffle">⤮ Shuffle</button>
+        <button type="button" id="fcOnly">Practise “Again” words</button>
+      </div>
+      <p class="note" style="text-align:center;margin-top:10px">Tip: use the ← → keys on a computer. Nothing is recorded.<span class="th">บนคอมพิวเตอร์ใช้ปุ่มลูกศรได้ · ไม่มีการเก็บคะแนน</span></p>
+    </div>
   </div>
 </section>
 
@@ -307,8 +353,82 @@
   }).join('');
 
   // word bank
-  const WB = [['festival', 'เทศกาล'], ['train (v.)', 'ฝึก'], ['district', 'อำเภอ'], ['parade', 'ขบวนแห่'], ['report (v.)', 'รายงานข่าว'], ['tourism', 'การท่องเที่ยว'], ['national', 'ระดับชาติ'], ['feast', 'งานเลี้ยงอาหาร']];
-  document.getElementById('wb').innerHTML = WB.map(([e, t]) => `<div><b>${e}</b><span>${t}</span></div>`).join('');
+  // word, part of speech, IPA (US), Thai-script guide (approximate), meaning, example from Reading A
+  const WB = [
+    ['festival', 'n.', '/ˈfes.tɪ.vəl/', 'เฟส-ติ-เวิล', 'เทศกาล', 'Every November, thousands of visitors come to the Elephant <b>Festival</b>.'],
+    ['train', 'v.', '/treɪn/', 'เทรน', 'ฝึก', 'They know how to catch, <b>train</b> and care for elephants.'],
+    ['district', 'n.', '/ˈdɪs.trɪkt/', 'ดิส-ทริคท์', 'อำเภอ', 'Ban Ta Klang in Tha Tum <b>District</b> is a famous elephant village.'],
+    ['parade', 'n.', '/pəˈreɪd/', 'เพอะ-เรด', 'ขบวนแห่', 'The show had an elephant <b>parade</b>.'],
+    ['report', 'v.', '/rɪˈpɔːrt/', 'ริ-พอร์ท', 'รายงานข่าว', 'Newspapers and TV <b>reported</b> the show.'],
+    ['tourism', 'n.', '/ˈtʊr.ɪ.zəm/', 'ทัว-ริ-เซิม', 'การท่องเที่ยว', 'The Tourist Organization of Thailand saw a good chance for <b>tourism</b>.'],
+    ['national', 'adj.', '/ˈnæʃ.ən.əl/', 'แนช-เชิน-เนิล', 'ระดับชาติ', 'The government made the show a <b>national</b> event every year.'],
+    ['feast', 'n.', '/fiːst/', 'ฟีสท์', 'งานเลี้ยงอาหาร', 'The festival now has an elephant <b>feast</b>.']
+  ];
+  const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const canSpeak = !!(window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined');
+  const sayWord = w => {
+    if (!canSpeak) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = 0.8;
+    const v = (speechSynthesis.getVoices() || []).find(x => /en[-_](US|GB)/i.test(x.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+  document.getElementById('wb').innerHTML = WB.map(([e, pos, ipa, rd, t], i) => `<div>
+    ${canSpeak ? `<button type="button" class="say-btn" data-say="${i}" aria-label="Listen: ${e}">${SPK}</button>` : '<span></span>'}
+    <div><b>${e}</b> <span class="pos">(${pos})</span><div class="ipa">${ipa}</div><span class="th">อ่านว่า ${rd}</span></div>
+    <span class="mean">${t}</span></div>`).join('');
+  document.getElementById('wb').addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) sayWord(WB[+b.dataset.say][0]); });
+
+  // flashcards
+  {
+    const fc = document.getElementById('fc');
+    const st = Object.assign({ known: [], again: [], thFirst: false }, SiteStore.get('rs-w3-cards', {}));
+    let order = WB.map((_, i) => i), pos = 0, flipped = false, only = false;
+    const save = () => SiteStore.set('rs-w3-cards', { known: st.known, again: st.again, thFirst: st.thFirst });
+    const deck = () => only ? order.filter(i => st.again.includes(i)) : order;
+    const draw = () => {
+      const d = deck();
+      if (!d.length) { only = false; return draw(); }
+      if (pos >= d.length) pos = 0;
+      const i = d[pos], [e, p, ipa, rd, t, ex] = WB[i];
+      const showEn = st.thFirst ? flipped : !flipped;
+      fc.className = 'fc pop ' + (flipped ? 'back' : 'front');
+      if (!flipped) {
+        fc.innerHTML = showEn
+          ? `<div class="w">${e}</div><div class="ipa">${ipa}</div><span class="th">อ่านว่า ${rd}</span><div class="hint">Tap to see the meaning · แตะเพื่อดูความหมาย</div>`
+          : `<div class="w" style="font-family:Sarabun">${t}</div><div class="hint">What is it in English? Tap to check · ภาษาอังกฤษคือคำว่าอะไร</div>`;
+      } else {
+        fc.innerHTML = `<div class="m">${st.thFirst ? e : t}</div><div style="margin-top:4px;color:var(--muted)">${st.thFirst ? `${ipa} · ${p}` : `${e} (${p})`}</div><div class="ex">${ex}</div><div class="hint" style="color:var(--muted)">Tap to turn back · แตะเพื่อพลิกกลับ</div>`;
+      }
+      fc.setAttribute('aria-label', `Card ${pos + 1} of ${d.length}. ${flipped ? 'Back' : 'Front'}. Tap to turn.`);
+      document.getElementById('fcPos').textContent = `Card ${pos + 1} / ${d.length}${only ? ' · Again words' : ''}`;
+      document.getElementById('fcKnown').textContent = `✓ I know: ${st.known.length} / ${WB.length}`;
+      document.getElementById('fcDots').innerHTML = d.map((k, j) => `<span class="${st.known.includes(k) ? 'k' : ''} ${j === pos ? 'cur' : ''}"></span>`).join('');
+      document.getElementById('fcSide').textContent = 'Start with: ' + (st.thFirst ? 'ไทย' : 'English');
+      const ob = document.getElementById('fcOnly');
+      ob.textContent = only ? 'Practise all words' : `Practise “Again” words (${st.again.length})`;
+      ob.disabled = !only && !st.again.length; ob.style.opacity = ob.disabled ? .5 : 1;
+    };
+    const go = n => { const d = deck(); pos = (pos + n + d.length) % d.length; flipped = false; draw(); };
+    const mark = good => {
+      const i = deck()[pos];
+      st.known = st.known.filter(x => x !== i); st.again = st.again.filter(x => x !== i);
+      (good ? st.known : st.again).push(i); save();
+      if (only && good) { flipped = false; draw(); } else go(1);
+    };
+    fc.addEventListener('click', () => { flipped = !flipped; draw(); });
+    document.getElementById('fcPrev').addEventListener('click', () => go(-1));
+    document.getElementById('fcNext').addEventListener('click', () => go(1));
+    document.getElementById('fcKnow').addEventListener('click', () => mark(true));
+    document.getElementById('fcAgain').addEventListener('click', () => mark(false));
+    document.getElementById('fcSay').addEventListener('click', () => sayWord(WB[deck()[pos]][0]));
+    if (!canSpeak) document.getElementById('fcSay').style.display = 'none';
+    document.getElementById('fcSide').addEventListener('click', () => { st.thFirst = !st.thFirst; save(); flipped = false; draw(); });
+    document.getElementById('fcShuffle').addEventListener('click', () => { for (let k = order.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [order[k], order[r]] = [order[r], order[k]]; } pos = 0; flipped = false; draw(); });
+    document.getElementById('fcOnly').addEventListener('click', () => { only = !only; pos = 0; flipped = false; draw(); });
+    document.getElementById('cards').addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+    draw();
+  }
 
   // listen-while-reading (Web Speech API)
   const art = document.getElementById('art');
