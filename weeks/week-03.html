@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 · Read Fast, Find Fast</title>
+<meta name="description" content="Week 3 · Unit 2 Read Fast, Find Fast · Skimming and scanning with the Surin Elephant Festival">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.uhero { background: var(--navy); color: #fff; overflow: hidden; }
+.uhero .pic svg { display: block; width: 100%; height: auto; max-height: 380px; }
+.uhero .txt { padding-top: 4px; padding-bottom: 30px; }
+.uhero .unit { font: 700 15px Prompt; color: var(--gold); letter-spacing: .05em; }
+.uhero .th { color: #C9CFDD; font-size: 17px; }
+.uhero .check li { color: #E6E9F0; }
+.jump { position: sticky; top: 60px; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+.jump .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: none; }
+.jump a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 99px; background: var(--cream); color: var(--navy); text-decoration: none; font: 600 15px Prompt; }
+.jump a b { color: var(--gold); margin-right: 6px; }
+.two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin-top: 18px; }
+.way { border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; }
+.way .hd { color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.way .hd .pr { font-size: 22px; font-weight: 700; }
+.way .hd .th { color: #fff; opacity: .9; }
+.way .hd svg { width: 70px; height: 62px; flex: none; }
+.way .bd { padding: 14px 18px 18px; }
+.steps4 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 12px; }
+.steps4 > div { background: var(--t-gold); border-radius: 12px; padding: 12px 14px; }
+.steps4 .hdr { display: flex; gap: 8px; align-items: center; font: 700 18px Prompt; }
+.steps4 .num { background: var(--gold); color: var(--navy); }
+.comic { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 18px; }
+.panel { border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; background: var(--cream); }
+.panel .hd { background: var(--navy); color: #fff; padding: 8px 14px; display: flex; gap: 8px; align-items: center; font: 600 17px Prompt; }
+.panel .hd .num { background: var(--gold); color: var(--navy); width: 26px; height: 26px; font-size: 14px; }
+.panel .bd { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.panel svg { width: 100%; height: 110px; margin-top: auto; }
+.read { display: grid; gap: 20px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); margin-top: 18px; align-items: start; }
+.article { border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; }
+.article .bar { background: var(--navy); color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.article .bar .pr { font-weight: 600; letter-spacing: .04em; }
+.article .strip svg { display: block; width: 100%; height: auto; }
+.art { padding: 14px 18px 20px; font-size: 18px; line-height: 1.7; }
+.art h3 { font-size: 23px; margin-bottom: 6px; }
+.art h4 { font: 600 18px Prompt; margin-top: 16px; display: flex; align-items: center; gap: 8px; }
+.art h4::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); flex: none; }
+.art p { margin: 4px 0; }
+.art.speaking .on { background: var(--t-gold); border-radius: 6px; }
+.listen { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); background: #FCFAF5; align-items: center; }
+.listen button { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: 600 15px Prompt; cursor: pointer; }
+.listen button.main { background: var(--navy); color: #fff; }
+.wb div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted #D9C9A8; padding: 6px 0; font-size: 16px; }
+.wb b { color: var(--orange); }
+/* practice */
+.act { background: #fff; border: 1.5px solid var(--line); border-radius: var(--r); padding: 18px; margin-top: 18px; }
+.prog { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; font: 600 15px Prompt; }
+.prog .track { flex: 1; height: 12px; background: #EFE9DC; border-radius: 99px; overflow: hidden; }
+.prog .fill { height: 100%; width: 0; background: var(--green); border-radius: 99px; transition: width .3s; }
+.item { border-top: 1px solid var(--line); padding: 14px 0; }
+.item .q { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 40px; }
+.opts button { min-height: 48px; min-width: 96px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: 600 16px Prompt; cursor: pointer; }
+.opts button[aria-pressed="true"].ok { background: var(--t-green); border-color: var(--green); color: var(--green); }
+.opts button[aria-pressed="true"].no { background: var(--t-orange); border-color: var(--orange); color: var(--orange); }
+.fb { margin: 10px 0 0 40px; padding: 10px 14px; border-radius: 12px; font-size: 16px; display: none; }
+.fb.show { display: block; }
+.fb.ok { background: var(--t-green); border-left: 6px solid var(--green); }
+.fb.no { background: var(--t-orange); border-left: 6px solid var(--orange); }
+.fb .v { font: 700 16px Prompt; }
+.done { display: none; margin-top: 14px; }
+.done.show { display: flex; }
+.kit { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 16px; }
+.kit .card { display: flex; gap: 12px; align-items: flex-start; }
+.kit .tag { width: 40px; height: 40px; border-radius: 10px; background: var(--gold); color: var(--navy); display: grid; place-items: center; font: 700 18px Prompt; flex: none; }
+@media (max-width: 760px) { .read { grid-template-columns: minmax(0, 1fr); } .opts, .fb { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="av" data-who="ploy" data-bg="#2C3A5C"></span><span>Reading Skills<small>21-402-071-105</small></span></a>
+    <button class="thbtn" id="thToggle" aria-pressed="true" type="button"><span>ภาษาไทย: เปิด</span></button>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="../">Home</a>
+      <a href="../#weeks">16 weeks</a>
+      <a href="./week-03.html" aria-current="page">Week 3</a>
+      <a href="../#assessment">Assessment</a>
+      <a href="../#ai-rule">AI rule</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="uhero" aria-labelledby="t">
+  <div class="pic" id="heroPic" role="img" aria-label="Detective Ploy with a magnifying glass, Tew and a decorated elephant"></div>
+  <div class="wrap txt">
+    <div class="unit">WEEK 3 · UNIT 2</div>
+    <h1 id="t">Read Fast, Find Fast</h1>
+    <span class="th">การอ่านแบบข้าม (Skimming) และการอ่านแบบกวาดสายตา (Scanning) · เรื่องเล่าจากงานช้างสุรินทร์</span>
+    <div class="pr" style="font-weight:600;margin-top:16px">In this unit, you will…</div>
+    <ul class="check">
+      <li>skim a text to find what it is about</li>
+      <li>scan a text to find numbers, dates and names</li>
+      <li>choose: skim, scan or read every word</li>
+      <li>read about the history of the Surin Elephant Festival</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <a href="#s1"><b>2.1</b>Skim or scan?</a>
+    <a href="#s2"><b>2.2</b>Watch Ploy</a>
+    <a href="#s3"><b>2.3</b>Reading</a>
+    <a href="#practice"><b>✎</b>Practice</a>
+    <a href="#kit"><b>✓</b>Class &amp; homework</a>
+  </div>
+</nav>
+
+<section class="band" id="s1" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="sec"><span class="chip">Strategy</span><span class="secno">2.1</span></div>
+    <h2 id="h1">Skim or scan?</h2>
+    <p class="lead">Good readers do not always read every word. They choose a way to read.<span class="th">นักอ่านที่ดีไม่ได้อ่านทุกคำเสมอ แต่เลือกวิธีอ่านให้เหมาะกับสิ่งที่ต้องการ</span></p>
+    <div class="two">
+      <div class="way">
+        <div class="hd" style="background:var(--green)"><div><div class="pr">SKIMMING</div><span class="th">อ่านข้าม</span></div>
+          <svg viewBox="0 0 80 72" aria-hidden="true"><defs><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2F6B55"/></marker></defs><rect width="80" height="72" rx="8" fill="#fff"/><path d="M10 20 H70 M10 34 H60 M10 48 H66 M10 62 H50" stroke="#C9D8CF" stroke-width="6" stroke-linecap="round"/><path d="M6 14 C30 30 50 40 74 66" stroke="#2F6B55" stroke-width="3" fill="none" stroke-dasharray="4 4" marker-end="url(#ma)"/></svg></div>
+        <div class="bd">
+          <b>Your question: “What is it about?”</b><span class="th">เรื่องนี้เกี่ยวกับอะไร</span>
+          <p style="margin-top:8px"><b>Read only…</b></p>
+          <ul class="check"><li>the title</li><li>the headings and the first lines</li><li>pictures and <b>bold</b> words</li></ul>
+          <p><b>Use it for:</b> a news story · a blog · a book in the library</p>
+        </div>
+      </div>
+      <div class="way">
+        <div class="hd" style="background:var(--orange)"><div><div class="pr">SCANNING</div><span class="th">อ่านกวาดสายตา</span></div>
+          <svg viewBox="0 0 80 72" aria-hidden="true"><rect width="80" height="72" rx="8" fill="#fff"/><path d="M10 20 H70 M10 34 H60 M10 48 H66 M10 62 H50" stroke="#EAD3C3" stroke-width="6" stroke-linecap="round"/><rect x="34" y="40" width="30" height="16" rx="3" fill="none" stroke="#9C4A12" stroke-width="3"/></svg></div>
+        <div class="bd">
+          <b>Your question: “Where is the answer?”</b><span class="th">คำตอบอยู่ตรงไหน</span>
+          <p style="margin-top:8px"><b>Read only…</b></p>
+          <ul class="check"><li>the key word, number or name</li><li>then <b>stop</b> and read that sentence</li><li>skip everything else</li></ul>
+          <p><b>Use it for:</b> a timetable · a menu · a price list · a poster</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box strategy"><span class="tab">STRATEGY BOX</span>
+      <div class="say"><span class="av" data-who="detective" data-mood="talk" style="width:72px;height:72px"></span>
+        <div><h3>Detective Ploy’s 4 steps to scan</h3><span class="th">4 ขั้นของการสแกน</span></div></div>
+      <div class="steps4">
+        <div><div class="hdr"><span class="num">1</span>Ask</div>Read the question.<span class="th">อ่านคำถาม</span></div>
+        <div><div class="hdr"><span class="num">2</span>Predict</div>What will the answer look like? A number? A date? A name?<span class="th">คาดว่าคำตอบหน้าตาแบบไหน</span></div>
+        <div><div class="hdr"><span class="num">3</span>Move</div>Move your eyes fast. Look only for that.<span class="th">ไล่ตาหาแค่สิ่งนั้น</span></div>
+        <div><div class="hdr"><span class="num">4</span>Stop</div>Found it? Stop. Read the whole sentence.<span class="th">เจอแล้วหยุด อ่านทั้งประโยค</span></div>
+      </div>
+    </div>
+
+    <div class="box watch"><h3>⚠ Watch out!</h3>
+      <p>Do not skim or scan a medicine label, a contract or exam instructions. Read every word.</p>
+      <span class="th">ฉลากยา สัญญา และคำสั่งในข้อสอบ ต้องอ่านทุกคำ ห้ามอ่านข้าม</span></div>
+  </div>
+</section>
+
+<section class="band cream" id="s2" aria-labelledby="h2">
+  <div class="wrap">
+    <div class="sec"><span class="chip">Think-aloud</span><span class="secno">2.2</span></div>
+    <h2 id="h2">Watch Ploy scan</h2>
+    <p class="lead">Ploy reads the history of the Elephant Festival. Her question is: <b>When was the first show?</b><span class="th">พลอยอ่านประวัติงานช้าง คำถามของเธอคือ งานแสดงช้างครั้งแรกจัดเมื่อไร ดูว่าเธอคิดอย่างไร</span></p>
+    <div class="comic" id="comic"></div>
+    <div class="box over say"><span class="av" data-who="tew" data-mood="talk" data-bg="#fff"></span>
+      <div><b>Tew:</b> “Scanning is like finding my friend in a photo. I don’t look at every face. I look for glasses!”<span class="th">การสแกนเหมือนหาเพื่อนในรูปหมู่ ไม่ต้องดูทุกหน้า มองหาแค่จุดเด่น</span></div></div>
+  </div>
+</section>
+
+<section class="band" id="s3" aria-labelledby="h3">
+  <div class="wrap">
+    <div class="sec"><span class="chip">Reading</span><span class="secno">2.3</span></div>
+    <h2 id="h3">How the Festival Began</h2>
+    <span class="th">Reading A · บทอ่าน A · อ่านบนมือถือ หรือกดฟังเสียงอ่านภาษาอังกฤษ</span>
+    <div class="read">
+      <article class="article" aria-labelledby="ra">
+        <div class="bar"><span class="pr">SURIN STORIES · HISTORY</span><span>about 290 words · 4 min</span></div>
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <div class="listen" id="listen">
+          <button class="main" id="play" type="button">▶ Listen</button>
+          <button id="stop" type="button">■ Stop</button>
+          <label style="display:flex;align-items:center;gap:6px;font-size:15px">Speed
+            <select id="rate" style="min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px">
+              <option value="0.7">slow</option><option value="0.85" selected>normal</option><option value="1">fast</option></select></label>
+          <span class="th" style="width:100%">กดฟังเสียงอ่าน (เสียงจากโทรศัพท์ของนักศึกษาเอง)</span>
+        </div>
+        <div class="art" id="art">
+          <h3 id="ra">How the Surin Elephant Festival Began</h3>
+          <p>Surin is famous as “the Land of Elephants.” Every November, thousands of visitors come to the Elephant <span class="tw">Festival</span>. But how did this big festival begin?</p>
+          <h4>People and elephants</h4>
+          <p>For many years, the Kuy people in northern Surin have lived with elephants. They are also called the Suai. They know how to catch, <span class="tw">train</span> and care for elephants. Ban Ta Klang in Tha Tum <span class="tw">District</span> is a famous elephant village. Here, an elephant is like a member of the family.</p>
+          <h4>1955 (B.E. 2498): 200 elephants</h4>
+          <p>The district chief of Tha Tum, Mr. Winai Suwannakat, brought about 200 elephants together. Many people came to watch. They were very excited.</p>
+          <h4>1960 (B.E. 2503): The first show</h4>
+          <p>On 19 November 1960, Tha Tum held the first elephant show. It was a party for the new district office. The show had an elephant <span class="tw">parade</span>, elephant catching and elephant races. Newspapers and TV <span class="tw">reported</span> the show, so people in Thailand and other countries learned about it.</p>
+          <h4>1961 (B.E. 2504): Help from tourism</h4>
+          <p>The Tourist Organization of Thailand saw a good chance for <span class="tw">tourism</span>. It helped to train the elephants and to tell the world about the show. The second show was on 18 November 1961, again in Tha Tum.</p>
+          <h4>1962 (B.E. 2505): A new home</h4>
+          <p>The government made the show a <span class="tw">national</span> event every year. The show moved to the provincial stadium in Surin city. It was bigger and easier to reach.</p>
+          <h4>Today</h4>
+          <p>The festival now has elephant shows, an elephant parade, an elephant <span class="tw">feast</span> and stories about Surin’s history. In 2026 (B.E. 2569), the festival is 66 years old. It is not only a show. It tells the story of people and elephants living together.</p>
+        </div>
+      </article>
+      <div>
+        <div class="box warm wb" style="margin-top:0"><h3>Word bank</h3><span class="th" style="margin-bottom:6px">คำศัพท์สำคัญ</span><div id="wb"></div></div>
+        <div class="box research"><h3>Word Detective</h3><p>Use clues to guess <b>chief</b>, <b>provincial</b> and <b>stadium</b>. Remember D · S · O · E · W from Unit 1.</p><span class="th">ใช้คำใบ้ในประโยคเดาความหมาย</span></div>
+        <div class="box over"><h3>Kuy (กวย)</h3><p>The Kuy are also called the Suai (ส่วย). Many Kuy families in Surin raise elephants.</p></div>
+        <p class="note" style="margin-top:14px">Text written for this course from surinelephantshow.com and the Facebook page Surin Movement. Names in English are not official spellings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="practice" aria-labelledby="hp">
+  <div class="wrap">
+    <div class="sec"><span class="chip green">Practice</span></div>
+    <h2 id="hp">Practise on your phone</h2>
+    <p class="lead">Two short activities. About 5 minutes. Tap an answer to see why.<span class="th">กิจกรรมสั้น 2 ชุด ประมาณ 5 นาที แตะคำตอบเพื่อดูคำอธิบาย ไม่เก็บคะแนน ฝึกได้หลายครั้ง</span></p>
+    <div class="act" id="act1"></div>
+    <div class="act" id="act2"></div>
+  </div>
+</section>
+
+<section class="band" id="kit" aria-labelledby="hk">
+  <div class="wrap">
+    <div class="sec"><span class="chip navy">Class &amp; homework</span></div>
+    <h2 id="hk">What you need this week</h2>
+    <span class="th">เอกสารทั้งหมดอยู่ใน Teams ของรายวิชา</span>
+    <div class="kit">
+      <div class="card"><span class="tag">H</span><div><b>Unit 2 handout</b><span class="th">เอกสาร Unit 2 · Read Fast, Find Fast</span><p class="note">In the course Team · ใน Teams</p></div></div>
+      <div class="card"><span class="tag">W</span><div><b>Worksheet: Scan the History</b><span class="th">ใบงานฝึกเดี่ยวในชั้นเรียน</span><p class="note">In the course Team · ใน Teams</p></div></div>
+      <div class="card"><span class="tag">Q</span><div><b>Quiz 1 · Microsoft Forms</b><span class="th">ลิงก์แบบทดสอบจะประกาศใน Teams ตามเวลาที่อาจารย์กำหนด</span></div></div>
+    </div>
+    <div class="box research">
+      <h3>Real-life reading</h3>
+      <p>This week, scan one real text: a bus timetable, a menu or a poster on campus. Find 2 facts in 30 seconds. Tell your group next week.</p>
+      <span class="th">สัปดาห์นี้ลองสแกนข้อความจริง 1 ชิ้น หาข้อมูล 2 อย่างใน 30 วินาที แล้วเล่าให้กลุ่มฟังสัปดาห์หน้า</span>
+    </div>
+    <div class="box warm">
+      <h3>Elephant KWL · L</h3>
+      <p>What did you <b>learn</b> about the history of the festival? Write 2 things on the last page of your handout.</p>
+      <span class="th">เขียนสิ่งที่ได้เรียนรู้ 2 ข้อในหน้าสุดท้ายของเอกสาร</span>
+    </div>
+    <div class="next">
+      <span class="av" data-who="fon" data-mood="talk" data-bg="#2C3A5C"></span>
+      <div><div class="lbl">NEXT WEEK</div><div class="pr" style="font-weight:700;font-size:20px">Unit 3 · Read for Fun, Read to Learn</div><span class="th">Extensive and intensive reading · การอ่านเพื่อความเพลิดเพลินและการอ่านอย่างละเอียด</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pr" style="color:#fff;font-weight:600">English Reading Skills · 21-402-071-105</div>
+    <div>อ.ดร.ศุภรัตน์ วัลกานนท์ · English for Communication · RMUTI Surin · ภาคเรียนที่ 2/2569</div>
+    <div style="margin-top:8px"><a href="../">← Back to home</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/characters.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+{
+  const { place, ploy, tew, detective, elephant, C } = Chars;
+
+  // hero scene
+  document.getElementById('heroPic').innerHTML = `<svg viewBox="0 0 840 380" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="840" height="380" fill="${C.navy}"/>
+    <circle cx="700" cy="90" r="190" fill="${C.navy2}"/><circle cx="80" cy="380" r="150" fill="${C.navy2}"/>
+    ${[[120, 60], [220, 40], [590, 50], [780, 250], [330, 90], [500, 30]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3.5" fill="${C.gold}" opacity=".9"/>`).join('')}
+    <rect y="320" width="840" height="60" fill="#26324F"/>
+    ${elephant(470, 325, 1.55)}
+    <text x="34" y="130" font-family="Prompt" font-weight="700" font-size="120" fill="${C.gold}">2</text>
+    ${place(detective('talk'), 150, 330, 2.0)}
+    ${place(tew('smile'), 735, 330, 1.9, true)}
+  </svg>`;
+
+  // reading strip
+  document.getElementById('strip').innerHTML = `<svg viewBox="0 0 400 70"><rect width="400" height="70" fill="#FBF1E1"/><rect y="56" width="400" height="14" fill="#EAD9BC"/>${elephant(120, 64, .38)}${elephant(250, 64, .32)}${elephant(345, 64, .27, false)}</svg>`;
+
+  // comic
+  const panels = [
+    ['ploy', 'think', 'Ask', '“The question starts with <b>When</b>. I need a time.”', 'คำถามขึ้นต้นด้วย When ต้องหาเวลา'],
+    ['detective', 'talk', 'Predict', '“The answer is a <b>date</b> or a <b>year</b>. I will look for numbers and the words <i>first show</i>.”', 'คำตอบน่าจะเป็นวันที่หรือปี มองหาตัวเลข'],
+    ['detective', 'think', 'Move', '“1955… no. <b>1960: The first show</b>. That’s it!”', 'ไล่ตาผ่านหัวข้อปี ข้ามส่วนอื่นไปเลย'],
+    ['ploy', 'smile', 'Stop', '“I stop and read: <i>On 19 November 1960, Tha Tum held the first elephant show.</i> Got it!”', 'เจอแล้วหยุด อ่านทั้งประโยคเพื่อเช็กคำตอบ']
+  ];
+  document.getElementById('comic').innerHTML = panels.map(([who, mood, t, say, th], k) => {
+    const i = k + 1;
+    return `<div class="panel"><div class="hd"><span class="num">${i}</span>${t}</div><div class="bd"><div class="bubble">${say}</div><span class="th">${th}</span>
+      <svg viewBox="0 0 160 92" aria-hidden="true">${place(Chars[who](mood), 50, 92, 1.0)}
+      <rect x="92" y="18" width="62" height="74" rx="4" fill="#fff" stroke="${'#E3DCCB'}"/>
+      ${[0, 1, 2, 3, 4, 5].map(r => `<rect x="99" y="${27 + r * 10}" width="${r % 2 ? 40 : 48}" height="4" rx="2" fill="${(i === 4 && r === 3) ? C.gold : '#D5D8DE'}"/>`).join('')}
+      ${i === 3 ? `<path d="M96 30 L150 30 L98 50 L150 50 L98 70" stroke="${C.orange}" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>` : ''}
+      ${i === 4 ? `<rect x="96" y="54" width="54" height="11" rx="2" fill="none" stroke="${C.orange}" stroke-width="2"/>` : ''}</svg></div></div>`;
+  }).join('');
+
+  // word bank
+  const WB = [['festival', 'เทศกาล'], ['train (v.)', 'ฝึก'], ['district', 'อำเภอ'], ['parade', 'ขบวนแห่'], ['report (v.)', 'รายงานข่าว'], ['tourism', 'การท่องเที่ยว'], ['national', 'ระดับชาติ'], ['feast', 'งานเลี้ยงอาหาร']];
+  document.getElementById('wb').innerHTML = WB.map(([e, t]) => `<div><b>${e}</b><span>${t}</span></div>`).join('');
+
+  // listen-while-reading (Web Speech API)
+  const art = document.getElementById('art');
+  const parts = [...art.querySelectorAll('h3,h4,p')];
+  const synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    document.getElementById('listen').innerHTML = '<span class="note">Listening is not available in this browser. Try Chrome or Safari.<span class="th">เบราว์เซอร์นี้ฟังเสียงไม่ได้ ลองเปิดด้วย Chrome หรือ Safari</span></span>';
+  } else {
+    let idx = 0, playing = false, paused = false;
+    const playBtn = document.getElementById('play');
+    const pickVoice = () => (synth.getVoices() || []).find(v => /en[-_](US|GB)/i.test(v.lang)) || null;
+    const clear = () => parts.forEach(p => p.classList.remove('on'));
+    const speak = () => {
+      if (idx >= parts.length) { stop(); return; }
+      clear(); parts[idx].classList.add('on');
+      const u = new SpeechSynthesisUtterance(parts[idx].textContent);
+      u.lang = 'en-US'; const v = pickVoice(); if (v) u.voice = v;
+      u.rate = parseFloat(document.getElementById('rate').value);
+      u.onend = () => { if (playing && !paused) { idx++; speak(); } };
+      synth.speak(u);
+    };
+    const stop = () => { playing = false; paused = false; synth.cancel(); idx = 0; clear(); art.classList.remove('speaking'); playBtn.textContent = '▶ Listen'; };
+    playBtn.addEventListener('click', () => {
+      if (!playing) { playing = true; art.classList.add('speaking'); playBtn.textContent = '❚❚ Pause'; synth.cancel(); speak(); }
+      else if (!paused) { paused = true; synth.pause(); playBtn.textContent = '▶ Resume'; }
+      else { paused = false; synth.resume(); playBtn.textContent = '❚❚ Pause'; }
+    });
+    document.getElementById('stop').addEventListener('click', stop);
+    window.addEventListener('pagehide', () => synth.cancel());
+  }
+
+  // practice activities (self-practice only: nothing is recorded or sent)
+  const ACTS = [
+    { id: 'a1', title: 'Activity 1 · Skim or scan?', th: 'กิจกรรม 1 · สถานการณ์นี้ควรอ่านแบบไหน', who: 'fon',
+      opts: ['SKIM', 'SCAN'],
+      items: [
+        ['You want to know the price of a ticket on a poster.', 1, 'You need one number: the price. Look only for numbers and the word “baht”.', 'ต้องการข้อมูลเดียวคือราคา จึงสแกนหาตัวเลข'],
+        ['You get a long email from the university. You want to know what it is about.', 0, 'You want the general idea, not one fact. Read the subject line and the first lines.', 'ต้องการรู้ภาพรวม จึงอ่านข้าม ดูหัวเรื่องและประโยคแรก'],
+        ['You look for the word “elephant” in a news story.', 1, 'You know the exact word. Move your eyes fast and stop when you see it.', 'รู้คำที่ต้องหาแล้ว จึงสแกน'],
+        ['You have 2 minutes. Is this blog post about food or travel?', 0, 'This is a “what is it about?” question. The title, headings and pictures will tell you.', 'คำถามแบบ “เกี่ยวกับอะไร” ใช้การอ่านข้าม'],
+        ['You want the opening time of the library on a sign.', 1, 'You need a time. Look for numbers with a.m. or p.m.', 'ต้องการเวลา จึงสแกนหาตัวเลขและ a.m./p.m.'],
+        ['You look at the cover, title and first page to choose a book.', 0, 'You want a quick idea of the whole book, so you skim.', 'ดูภาพรวมของหนังสืออย่างเร็ว คือการอ่านข้าม']
+      ] },
+    { id: 'a2', title: 'Activity 2 · Predict the answer', th: 'กิจกรรม 2 · คำตอบจะหน้าตาแบบไหน (ขั้นที่ 2 Predict)', who: 'detective',
+      opts: ['a number', 'a date or time', 'a name', 'a place'],
+      items: [
+        ['When does the bus to Surin city leave?', 1, '“When” asks for a time or a date.', 'When ถามเวลาหรือวันที่'],
+        ['How much is a ticket for the show?', 0, '“How much” asks for a price, so look for a number.', 'How much ถามราคา มองหาตัวเลข'],
+        ['Who wrote this story?', 2, '“Who” asks for a person, so look for a name with capital letters.', 'Who ถามคน มองหาชื่อที่ขึ้นต้นด้วยตัวพิมพ์ใหญ่'],
+        ['Where is the night market?', 3, '“Where” asks for a place.', 'Where ถามสถานที่'],
+        ['How many students are in the club?', 0, '“How many” asks for a number.', 'How many ถามจำนวน']
+      ] }
+  ];
+  const saved = SiteStore.get('rs-w3-practice', {});
+  const render = a => {
+    const box = document.getElementById(a.id === 'a1' ? 'act1' : 'act2');
+    const st = saved[a.id] || {};
+    box.innerHTML = `<div class="say"><span class="av" style="width:52px;height:52px">${Chars.avatar(a.who, 'talk')}</span><div><h3>${a.title}</h3><span class="th">${a.th}</span></div></div>
+      <div class="prog"><span>⭐ <span data-stars>0</span> / ${a.items.length}</span><div class="track" aria-hidden="true"><div class="fill"></div></div></div>
+      ${a.items.map(([q], i) => `<div class="item" data-i="${i}"><div class="q"><span class="num">${i + 1}</span><span>${q}</span></div>
+        <div class="opts" role="group" aria-label="Question ${i + 1}">${a.opts.map((o, k) => `<button type="button" data-k="${k}" aria-pressed="false">${o}</button>`).join('')}</div>
+        <div class="fb" aria-live="polite"></div></div>`).join('')}
+      <div class="done"><button class="btn ghost" type="button" data-reset>↻ Try again</button></div>`;
+    const update = () => {
+      const tried = Object.keys(st).length, stars = Object.values(st).filter(v => v.first).length;
+      box.querySelector('[data-stars]').textContent = stars;
+      box.querySelector('.fill').style.width = (tried / a.items.length * 100) + '%';
+      box.querySelector('.done').classList.toggle('show', tried === a.items.length);
+    };
+    const show = (i, k) => {
+      const [, ans, why, whyTh] = a.items[i];
+      const it = box.querySelector(`.item[data-i="${i}"]`);
+      it.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.className = ''; });
+      const b = it.querySelector(`button[data-k="${k}"]`);
+      const ok = k === ans;
+      b.setAttribute('aria-pressed', 'true'); b.className = ok ? 'ok pop' : 'no pop';
+      const fb = it.querySelector('.fb');
+      fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok
+        ? `<span class="v">✓ Yes!</span> ${why}<span class="th">${whyTh}</span>`
+        : `<span class="v">✗ Not this one. Try again.</span> Think about the question word.<span class="th">ยังไม่ใช่ ลองดูคำถามอีกครั้ง</span>`;
+      return ok;
+    };
+    Object.entries(st).forEach(([i, v]) => { if (v.k !== undefined) show(+i, v.k); });
+    box.onclick = e => {
+      const b = e.target.closest('.opts button');
+      if (b) {
+        const i = +b.closest('.item').dataset.i, k = +b.dataset.k;
+        const ok = show(i, k);
+        if (!st[i]) st[i] = { first: ok };
+        st[i].k = k;
+        saved[a.id] = st; SiteStore.set('rs-w3-practice', saved); update();
+      }
+      if (e.target.closest('[data-reset]')) { saved[a.id] = {}; SiteStore.set('rs-w3-practice', saved); render(a); }
+    };
+    update();
+  };
+  ACTS.forEach(render);
+}
+</script>
+</body>
+</html>

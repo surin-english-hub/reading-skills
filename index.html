@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Reading Skills</title>
+<meta name="description" content="English Reading Skills (21-402-071-105) · ทักษะการอ่านภาษาอังกฤษ · RMUTI Surin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.hero { background: var(--navy); color: #fff; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: center; padding-top: 32px; padding-bottom: 0; }
+.hero .kick { font: 600 15px Prompt; color: var(--gold); }
+.hero .th { color: #C9CFDD; font-size: 17px; }
+.hero .meta { margin: 14px 0 22px; color: #E6E9F0; font-size: 16px; }
+.hero .pic { align-self: end; }
+.hero .pic svg { display: block; width: 100%; height: auto; }
+.now { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
+.nowcard { background: #fff; border-radius: var(--r); border: 1.5px solid var(--line); overflow: hidden; }
+.nowcard .head { background: var(--orange); color: #fff; padding: 16px 20px; }
+.nowcard .head .th { color: #F6E7DC; }
+.nowcard .body { padding: 6px 20px 20px; }
+.step { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.step:last-of-type { border-bottom: 0; }
+.step b.pr { font-size: 15px; color: var(--green); }
+.up li { list-style: none; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.up { padding: 0; margin: 0; }
+.up .wk { font: 700 15px Prompt; color: var(--navy); background: var(--t-gold); border-radius: 8px; text-align: center; padding: 4px 0; height: fit-content; white-space: nowrap; }
+.weeks { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin-top: 20px; }
+.wk-card { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line); text-decoration: none; color: var(--navy); min-height: 92px; }
+.wk-card .n { font: 700 24px Prompt; color: var(--gold); width: 36px; flex: none; text-align: center; line-height: 1.1; }
+.wk-card .n small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+.wk-card .tt { font: 600 16px Prompt; line-height: 1.3; }
+.wk-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.wk-card .tags span { font: 600 12.5px Sarabun; padding: 2px 8px; border-radius: 99px; background: var(--t-blue); }
+.wk-card .tags .q { background: var(--t-orange); color: var(--orange); }
+.wk-card .tags .p { background: var(--t-green); color: var(--green); }
+.wk-card.exam { background: var(--navy); color: #fff; border-color: var(--navy); }
+.wk-card.exam .th { color: #C9CFDD; }
+.wk-card.is-now { border: 3px solid var(--orange); box-shadow: 0 6px 0 var(--t-orange); }
+.wk-card.is-now .n { color: var(--orange); }
+a.wk-card:hover .tt { text-decoration: underline; }
+.wk-card .open { margin-top: 6px; font: 600 14px Prompt; color: var(--orange); }
+.bars { margin-top: 16px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 10px; align-items: center; margin: 10px 0; }
+.bar .lab { font-weight: 700; font-size: 16px; }
+.bar .lab .th { font-weight: 400; }
+.bar .track { grid-column: 1 / -1; height: 14px; background: #EFE9DC; border-radius: 99px; overflow: hidden; margin-top: -4px; }
+.bar .fill { height: 100%; border-radius: 99px; background: var(--navy); }
+.bar .pct { font: 700 18px Prompt; text-align: right; grid-row: 1; grid-column: 2; }
+.pres { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 18px; }
+.pres .card { border-top: 6px solid var(--green); }
+.pres .wkno { font: 700 14px Prompt; color: var(--green); }
+.links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: 18px; }
+.links a { display: flex; gap: 12px; align-items: center; padding: 14px 16px; min-height: 64px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line); text-decoration: none; color: var(--navy); font: 600 16px Prompt; }
+.links a .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--t-gold); flex: none; }
+.links a .ic svg { width: 22px; height: 22px; }
+.ai { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.ai .av { width: 88px; height: 88px; }
+.ai .big { font: 700 clamp(22px, 5vw, 30px) Prompt; color: var(--gold); line-height: 1.25; }
+@media (max-width: 760px) {
+  .hero .wrap, .now { grid-template-columns: minmax(0, 1fr); }
+  .hero .pic { margin: 0 -16px; }
+}
+@media (max-width: 420px) { .step { grid-template-columns: minmax(0, 1fr); gap: 2px; } .ai { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="av" data-who="ploy" data-bg="#2C3A5C"></span><span>Reading Skills<small>21-402-071-105</small></span></a>
+    <button class="thbtn" id="thToggle" aria-pressed="true" type="button"><span>ภาษาไทย: เปิด</span></button>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="./" aria-current="page">Home</a>
+      <a href="#this-week">This week</a>
+      <a href="#weeks">16 weeks</a>
+      <a href="#presentations">Presentations</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#ai-rule">AI rule</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="t">
+  <div class="wrap">
+    <div>
+      <div class="kick">Semester 2 / 2569 · Year 1</div>
+      <h1 id="t">English Reading Skills</h1>
+      <span class="th">ทักษะการอ่านภาษาอังกฤษ · 21-402-071-105 · 3(2-2-5)</span>
+      <p class="meta">English for Communication · Faculty of Management Technology<br>Rajamangala University of Technology Isan, Surin Campus</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px">
+        <a class="btn gold" href="weeks/week-03.html">Open Week 3 →</a>
+        <a class="btn ghost" style="color:#fff;border-color:#8A93A8" href="#weeks">All weeks</a>
+      </div>
+    </div>
+    <div class="pic" id="heroPic" role="img" aria-label="Ploy, Fon and Tew, the course characters, with books"></div>
+  </div>
+</section>
+
+<section class="band cream" id="this-week" aria-labelledby="tw">
+  <div class="wrap">
+    <div class="sec"><span class="chip">This week</span></div>
+    <h2 id="tw">Week 3 · Read Fast, Find Fast</h2>
+    <span class="th">สัปดาห์ที่ 3 · การอ่านแบบข้าม (Skimming) และการอ่านแบบกวาดสายตา (Scanning)</span>
+    <div class="now" style="margin-top:20px">
+      <article class="nowcard">
+        <div class="head"><div class="pr" style="font-weight:700;font-size:19px">Unit 2 · The Surin Elephant Festival</div><span class="th">บทที่ 2 · เรื่องเล่าจากงานช้างสุรินทร์</span></div>
+        <div class="body">
+          <div class="step"><b class="pr">Before class</b><div>Bring your <b>Unit 2 handout</b> and a charged phone. Think: what do you know about the Elephant Festival?<span class="th">นำเอกสาร Unit 2 และโทรศัพท์ที่ชาร์จแบตแล้วมาด้วย ลองคิดว่ารู้อะไรเกี่ยวกับงานช้างบ้าง</span></div></div>
+          <div class="step"><b class="pr">In class</b><div>Skim Sprint, Scanning Race in groups, and <b>Quiz 1</b> on Microsoft Forms.<span class="th">แข่งอ่านข้าม แข่งสแกนเป็นกลุ่ม และทำ Quiz 1 ใน Microsoft Forms</span></div></div>
+          <div class="step"><b class="pr">After class</b><div>Scan one real text: a bus timetable, a menu or a poster. Find 2 facts in 30 seconds. Tell your group next week.<span class="th">สแกนข้อความจริง 1 ชิ้น หาข้อมูล 2 อย่างใน 30 วินาที แล้วเล่าให้กลุ่มฟังสัปดาห์หน้า</span></div></div>
+          <a class="btn" href="weeks/week-03.html" style="margin-top:12px">Go to Week 3 page</a>
+        </div>
+      </article>
+      <aside class="card" aria-labelledby="cu">
+        <h3 id="cu">Coming up</h3>
+        <span class="th">สิ่งที่กำลังจะมาถึง</span>
+        <ul class="up" style="margin-top:8px">
+          <li><span class="wk">Wk 4</span><div><b>Quiz 2</b> · Unit 3 Read for Fun, Read to Learn<span class="th">แบบทดสอบย่อยครั้งที่ 2</span></div></li>
+          <li><span class="wk">Wk 6</span><div><b>Quiz 3</b> · Mind-map assignment starts<span class="th">เริ่มงานผังความคิด (ส่งสัปดาห์ 9)</span></div></li>
+          <li><span class="wk">Wk 7</span><div><b>Group presentation 1</b> · Surin in a Mind Map<span class="th">นำเสนองานกลุ่มครั้งที่ 1</span></div></li>
+          <li><span class="wk">Wk 8</span><div><b>Midterm exam</b><span class="th">สอบกลางภาค · ไม่มีการเรียนการสอน</span></div></li>
+        </ul>
+        <p class="note" style="margin-top:10px">Plans may change. Check announcements in Microsoft Teams.<span class="th">แผนอาจเปลี่ยนได้ ติดตามประกาศใน Teams</span></p>
+      </aside>
+    </div>
+
+    <div class="links">
+      <a href="#" data-todo="TEAMS_URL"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg></span><span>Microsoft Teams<span class="th">ส่งงาน · ประกาศ · เอกสาร</span></span></a>
+      <a href="#er-log"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2"><path d="M4 5h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h7z"/></svg></span><span>ER Log · 5 reads<span class="th">บันทึกการอ่านเพื่อความเพลิดเพลิน</span></span></a>
+      <a href="weeks/week-03.html#practice"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span>Practice online<span class="th">ฝึกเพิ่มเติมบนมือถือ</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="weeks" aria-labelledby="wk">
+  <div class="wrap">
+    <div class="sec"><span class="chip navy">Course map</span></div>
+    <h2 id="wk">16 weeks at a glance</h2>
+    <span class="th">ภาพรวมรายวิชา 16 สัปดาห์ · สัปดาห์ 8 และ 16 เป็นสัปดาห์สอบ</span>
+    <div class="weeks" id="weekGrid"></div>
+  </div>
+</section>
+
+<section class="band cream" id="er-log" aria-labelledby="er">
+  <div class="wrap">
+    <div class="say" style="max-width:760px">
+      <span class="av" data-who="fon" data-mood="talk" data-bg="#fff" style="width:72px;height:72px"></span>
+      <div>
+        <div class="sec"><span class="chip green">Read for fun</span></div>
+        <h2 id="er">Extensive Reading Log</h2>
+        <span class="th">บันทึกการอ่านเพื่อความเพลิดเพลิน</span>
+        <p>Read <b>5 easy stories or texts</b> this semester. Choose what you like. After each one, write the main idea, 3 new words and a short note for a friend in your ER Log book.</p>
+        <span class="th">อ่านเรื่องง่าย ๆ 5 เรื่องตลอดภาคเรียน เลือกเรื่องที่ชอบเอง อ่านจบแต่ละเรื่องให้เขียนใจความสำคัญ คำศัพท์ใหม่ 3 คำ และบันทึกสั้น ๆ เล่าให้เพื่อนฟังลงในสมุด ER Log</span>
+        <p class="note">Your teacher will explain how to start and when to show your log in class.<span class="th">อาจารย์จะอธิบายวิธีเริ่มและกำหนดตรวจสมุดในชั้นเรียน</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="presentations" aria-labelledby="pr">
+  <div class="wrap">
+    <div class="sec"><span class="chip green">Teamwork</span></div>
+    <h2 id="pr">Group presentations</h2>
+    <span class="th">นำเสนองานกลุ่ม 3 ครั้ง · กลุ่มละ 4–5 คน · นำเสนอเป็นภาษาไทย และยกคำหรือประโยคภาษาอังกฤษจากบทอ่านเป็นหลักฐาน</span>
+    <div class="pres">
+      <div class="card"><div class="wkno">WEEK 7</div><h3>Surin in a Mind Map</h3><span class="th">สุรินทร์ในผังความคิด</span></div>
+      <div class="card"><div class="wkno">WEEK 10</div><h3>Read the Web: Surin Travel Guide</h3><span class="th">อ่านเว็บ: คู่มือท่องเที่ยวสุรินทร์</span></div>
+      <div class="card"><div class="wkno">WEEK 15</div><h3>Human vs AI Reader</h3><span class="th">คนอ่าน กับ AI อ่าน ต่างกันอย่างไร</span></div>
+    </div>
+    <div class="box over">
+      <h3>How we look at your presentation</h3>
+      <span class="th">สิ่งที่ใช้พิจารณางานนำเสนอ 5 ด้าน · อาจารย์ประเมิน 70% และเพื่อนประเมิน 30%</span>
+      <table class="t stack" style="margin-top:10px">
+        <thead><tr><th>Area</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td><b>Comprehension</b></td><td>You understand the text.<span class="th">เข้าใจเนื้อหาที่อ่าน</span></td></tr>
+          <tr><td><b>Textual evidence</b></td><td>You quote English words or sentences from the text.<span class="th">ยกคำหรือประโยคภาษาอังกฤษจากบทอ่านมาเป็นหลักฐาน</span></td></tr>
+          <tr><td><b>Visuals and organisation</b></td><td>Your slides or poster are clear and in order.<span class="th">สื่อชัดเจน เป็นลำดับ</span></td></tr>
+          <tr><td><b>Delivery</b></td><td>You speak clearly to the class.<span class="th">นำเสนอชัดเจน</span></td></tr>
+          <tr><td><b>Teamwork</b></td><td>Everyone in the group has a role.<span class="th">ทุกคนในกลุ่มมีส่วนร่วม</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="assessment" aria-labelledby="as">
+  <div class="wrap">
+    <div class="sec"><span class="chip navy">Assessment</span></div>
+    <h2 id="as">How the course is assessed</h2>
+    <span class="th">สัดส่วนการวัดผล รวม 100%</span>
+    <div class="bars" id="bars"></div>
+    <p class="note">Midterm (Week 8) covers CLO1–3. Final (Week 16) covers CLO3–5.<span class="th">สอบกลางภาคครอบคลุม CLO1–3 · สอบปลายภาคครอบคลุม CLO3–5</span></p>
+  </div>
+</section>
+
+<section class="band navy" id="ai-rule" aria-labelledby="ai">
+  <div class="wrap">
+    <div class="ai">
+      <span class="av" data-who="tew" data-mood="talk" data-bg="#2C3A5C"></span>
+      <div>
+        <div class="sec"><span class="chip gold">AI rule</span></div>
+        <h2 id="ai" class="big">Used AI? Say where. Every time.</h2>
+        <span class="th">ใช้ AI ตรงไหน บอกทุกครั้ง</span>
+        <p style="margin-top:12px">AI can help you read. But AI can be wrong. Always check what AI says against the original text.</p>
+        <span class="th">AI ช่วยอ่านได้ แต่ AI ผิดได้ ตรวจสิ่งที่ AI บอกกับต้นฉบับทุกครั้ง</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pr" style="color:#fff;font-weight:600">English Reading Skills · 21-402-071-105</div>
+    <div>อ.ดร.ศุภรัตน์ วัลกานนท์ · English for Communication · RMUTI Surin · ภาคเรียนที่ 2/<span id="yr">2569</span></div>
+    <div style="margin-top:8px">Questions? Ask in the course Team on Microsoft Teams. · มีคำถาม ถามใน Teams ของรายวิชา</div>
+  </div>
+</footer>
+
+<script src="assets/js/characters.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+  const NOW = 3; // current teaching week: change this number each week
+  const W = [
+    [1, 'Orientation', 'ปฐมนิเทศ · ทำความรู้จักรายวิชา', []],
+    [2, 'What is Reading? & Vocabulary', 'Unit 1 · การอ่านคืออะไร · เดาคำศัพท์จากบริบท', []],
+    [3, 'Skimming & Scanning', 'Unit 2 · Read Fast, Find Fast · งานช้างสุรินทร์', ['Quiz 1'], 'weeks/week-03.html'],
+    [4, 'Extensive & Intensive Reading', 'Unit 3 · Read for Fun, Read to Learn', ['Quiz 2']],
+    [5, 'Main Idea', 'ใจความสำคัญ · ประวัติและกลุ่มชาติพันธุ์ในสุรินทร์', []],
+    [6, 'Supporting Details & Mind Maps', 'รายละเอียดสนับสนุน · ผ้าไหมสุรินทร์', ['Quiz 3', 'Mind map starts']],
+    [7, 'Signal Words', 'คำเชื่อมบอกทิศทาง', ['Presentation 1']],
+    [8, 'Midterm exam', 'สอบกลางภาค', [], null, true],
+    [9, 'Note-taking & Summarising', 'จดบันทึกและสรุปความ', ['Mind map due']],
+    [10, 'Reading in Digital Contexts', 'การอ่านสื่อดิจิทัล', ['Presentation 2']],
+    [11, 'Fact vs Opinion', 'ข้อเท็จจริงกับความคิดเห็น', []],
+    [12, 'Source Credibility', 'ความน่าเชื่อถือของแหล่งข้อมูล', []],
+    [13, 'Critical Reading', 'การอ่านเชิงวิพากษ์', ['Quiz 4']],
+    [14, 'AI for Reading', 'ใช้ AI ช่วยอ่านอย่างรู้เท่าทัน', []],
+    [15, 'Integrated Project', 'โครงงานบูรณาการ', ['Presentation 3']],
+    [16, 'Final exam', 'สอบปลายภาค', [], null, true]
+  ];
+  const cls = t => /Quiz/.test(t) ? 'q' : /Presentation/.test(t) ? 'p' : '';
+  document.getElementById('weekGrid').innerHTML = W.map(([n, t, th, tags, href, exam]) => {
+    const inner = `<div class="n"><small>WEEK</small>${n}</div><div><div class="tt">${t}</div><span class="th">${th}</span>
+      ${tags.length ? `<div class="tags">${tags.map(x => `<span class="${cls(x)}">${x}</span>`).join('')}</div>` : ''}
+      ${href ? `<div class="open">${n === NOW ? 'This week · open →' : 'Open →'}</div>` : n > NOW && !exam ? `<div class="th" style="font-size:13px;margin-top:4px">Coming soon · เร็ว ๆ นี้</div>` : ''}</div>`;
+    const c = `wk-card${exam ? ' exam' : ''}${n === NOW ? ' is-now' : ''}`;
+    return href ? `<a class="${c}" href="${href}"${n === NOW ? ' aria-current="step"' : ''}>${inner}</a>` : `<div class="${c}">${inner}</div>`;
+  }).join('');
+
+  const A = [
+    ['Attendance', 'การเข้าเรียน', 10, '#5E6472'],
+    ['Quizzes 1–4', 'แบบทดสอบย่อย 4 ครั้ง ครั้งละ 5%', 20, '#9C4A12'],
+    ['Group presentations', 'นำเสนองานกลุ่ม 3 ครั้ง ครั้งละ 5%', 15, '#2F6B55'],
+    ['Mind-map assignment', 'งานผังความคิด', 5, '#B0731F'],
+    ['Extensive Reading Log', 'บันทึกการอ่าน ER Log', 5, '#2E6F80'],
+    ['AI Reading Log', 'บันทึกการใช้ AI ช่วยอ่าน', 5, '#2C3A5C'],
+    ['Midterm exam', 'สอบกลางภาค', 20, '#1F2A44'],
+    ['Final exam', 'สอบปลายภาค', 20, '#1F2A44']
+  ];
+  document.getElementById('bars').innerHTML = A.map(([e, t, p, c]) =>
+    `<div class="bar"><div class="lab">${e}<span class="th">${t}</span></div><div class="pct">${p}%</div><div class="track" aria-hidden="true"><div class="fill" style="width:${p * 5}%;background:${c}"></div></div></div>`).join('');
+
+  // Hero scene
+  const { place, ploy, fon, tew, C } = Chars;
+  const book = (x, y, r, col) => `<g transform="translate(${x},${y}) rotate(${r})"><rect x="-34" y="-46" width="68" height="92" rx="6" fill="${col}"/><rect x="-26" y="-36" width="52" height="10" rx="3" fill="#fff" opacity=".85"/><rect x="-26" y="-18" width="40" height="5" rx="2.5" fill="#fff" opacity=".5"/><rect x="-26" y="-8" width="46" height="5" rx="2.5" fill="#fff" opacity=".5"/></g>`;
+  document.getElementById('heroPic').innerHTML = `<svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="440" cy="110" r="150" fill="${C.navy2}"/><circle cx="90" cy="330" r="120" fill="${C.navy2}"/>
+    ${[[60, 60], [150, 40], [330, 30], [520, 250], [250, 90], [480, 30]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3.5" fill="${C.gold}" opacity=".9"/>`).join('')}
+    ${book(110, 150, -12, C.orange)}${book(450, 140, 10, C.green)}${book(285, 90, -3, C.gold)}
+    <text x="214" y="64" font-family="Prompt" font-weight="700" font-size="22" fill="${C.cream}" opacity=".9">A</text>
+    <text x="375" y="54" font-family="Prompt" font-weight="700" font-size="18" fill="${C.gold}">b</text>
+    <text x="150" y="70" font-family="Prompt" font-weight="700" font-size="16" fill="${C.gold}">c</text>
+    <rect y="318" width="560" height="42" fill="#26324F"/>
+    ${place(fon('smile'), 130, 335, 2.05)}
+    ${place(ploy('talk'), 290, 335, 2.35)}
+    ${place(tew('smile'), 445, 335, 2.05, true)}
+  </svg>`;
+
+  document.querySelectorAll('[data-todo]').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('href') === '#') { e.preventDefault(); a.querySelector('.th').textContent = 'ลิงก์ Teams จะเพิ่มเร็ว ๆ นี้'; } }));
+}
+</script>
+</body>
+</html>
