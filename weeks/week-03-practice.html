@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 · Extra Practice</title>
+<meta name="description" content="Week 3 extra practice: skimming, scanning and vocabulary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.phero { background: var(--navy); color: #fff; overflow: hidden; }
+.phero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: end; padding-top: 28px; }
+.phero .th { color: #C9CFDD; }
+.phero .unit { font: 700 15px Prompt; color: var(--gold); letter-spacing: .05em; }
+.phero svg { display: block; width: 100%; height: auto; }
+.jump { position: sticky; top: 60px; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+.jump .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: none; }
+.jump a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 99px; background: var(--cream); color: var(--navy); text-decoration: none; font: 600 15px Prompt; }
+.jump a b { color: var(--gold); margin-right: 6px; }
+.article { border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; margin-top: 16px; }
+.article .bar { background: var(--navy); color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.article .bar .pr { font-weight: 600; letter-spacing: .04em; }
+.art { padding: 14px 18px 18px; font-size: 18px; line-height: 1.7; }
+.art h3 { font-size: 23px; margin-bottom: 6px; }
+.art h4 { font: 600 18px Prompt; margin-top: 14px; display: flex; align-items: center; gap: 8px; }
+.art h4::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); flex: none; }
+.art p { margin: 4px 0; }
+.ev.flash { background: #FFE7B8; box-shadow: 0 0 0 3px #FFE7B8; border-radius: 4px; transition: background .4s; }
+.made { font-size: 13px; color: var(--muted); font-style: italic; padding: 0 18px 14px; }
+.tag { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--gold); color: var(--navy); font: 700 17px Prompt; margin-left: 8px; vertical-align: middle; }
+.act { background: #fff; border: 1.5px solid var(--line); border-radius: var(--r); padding: 18px; margin-top: 18px; }
+.prog { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; font: 600 15px Prompt; }
+.prog .track { flex: 1; height: 12px; background: #EFE9DC; border-radius: 99px; overflow: hidden; }
+.prog .fill { height: 100%; width: 0; background: var(--green); border-radius: 99px; transition: width .3s; }
+.item { border-top: 1px solid var(--line); padding: 14px 0; }
+.item .q { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 40px; }
+.opts button { min-height: 48px; min-width: 64px; padding: 6px 16px; border-radius: 12px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: 600 16px Sarabun; cursor: pointer; text-align: left; }
+.opts.clue button { min-width: 56px; font: 700 18px Prompt; text-align: center; color: #fff; border-color: transparent; }
+.opts button[aria-pressed="true"].ok { background: var(--t-green); border-color: var(--green); color: var(--green); }
+.opts button[aria-pressed="true"].no { background: var(--t-orange); border-color: var(--orange); color: var(--orange); }
+.opts button[aria-pressed="true"]::before { margin-right: 6px; }
+.opts button.ok[aria-pressed="true"]::before { content: "✓"; }
+.opts button.no[aria-pressed="true"]::before { content: "✗"; }
+.fb { margin: 10px 0 0 40px; padding: 10px 14px; border-radius: 12px; font-size: 16px; display: none; }
+.fb.show { display: block; }
+.fb.ok { background: var(--t-green); border-left: 6px solid var(--green); }
+.fb.no { background: var(--t-orange); border-left: 6px solid var(--orange); }
+.fb .v { font: 700 16px Prompt; }
+.fb .evq { display: block; margin-top: 6px; font-style: italic; }
+.linkbtn { background: none; border: 0; padding: 8px 0; min-height: 44px; color: var(--orange); font: 600 15px Prompt; text-decoration: underline; cursor: pointer; }
+.done { display: none; margin-top: 14px; } .done.show { display: flex; }
+/* scanning race */
+.race-q { background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 16px; margin: 12px 0; min-height: 92px; }
+.race-q .th { color: #C9CFDD; }
+.race-q .big { font: 600 19px Prompt; }
+.timer { font: 700 22px Prompt; color: var(--orange); font-variant-numeric: tabular-nums; }
+.sched { display: grid; gap: 8px; margin: 12px 0; }
+.sched .row { display: grid; grid-template-columns: 150px 170px minmax(0, 1fr) 150px; gap: 4px 12px; text-align: left; width: 100%; min-height: 56px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font: 16px/1.4 Sarabun; cursor: pointer; }
+.sched .row .d { font-weight: 700; }
+.sched .row .ev2 { font-weight: 700; }
+.sched .row.ok { background: var(--t-green); border-color: var(--green); }
+.sched .row.no { background: var(--t-orange); border-color: var(--orange); }
+@media (max-width: 760px) { .sched .row { grid-template-columns: auto minmax(0, 1fr); } .sched .row .ev2 { grid-column: 1 / -1; } .sched .row .pl { grid-column: 1 / -1; color: var(--muted); } }
+.sched .free { font-weight: 700; color: var(--green); }
+.poster { background: var(--cream); border-radius: var(--r); padding: 16px; margin-top: 16px; }
+.poster .ph { background: var(--navy); color: #fff; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.poster .ph svg { width: 80px; height: 70px; flex: none; }
+.summary { background: var(--navy); color: #fff; border-radius: var(--r); padding: 20px; margin-top: 24px; display: flex; gap: 16px; align-items: center; }
+.summary .th { color: #C9CFDD; }
+.summary .av { width: 72px; height: 72px; }
+.clueD { background: #1F2A44; } .clueS { background: #2F6B55; } .clueO { background: #9C4A12; } .clueE { background: #B0731F; } .clueW { background: #2E6F80; }
+.opts.clue button.clueD { background: #1F2A44; } .opts.clue button.clueS { background: #2F6B55; } .opts.clue button.clueO { background: #9C4A12; } .opts.clue button.clueE { background: #B0731F; } .opts.clue button.clueW { background: #2E6F80; }
+.opts.clue button[aria-pressed="true"].ok { background: var(--t-green); color: var(--green); border-color: var(--green); }
+.opts.clue button[aria-pressed="true"].no { background: var(--t-orange); color: var(--orange); border-color: var(--orange); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 14px; }
+.legend span { color: #fff; border-radius: 99px; padding: 2px 10px; font-weight: 700; }
+@media (max-width: 760px) { .phero .wrap { grid-template-columns: minmax(0, 1fr); } .opts, .fb { margin-left: 0; } .sched { font-size: 15px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="av" data-who="ploy" data-bg="#2C3A5C"></span><span>Reading Skills<small>21-402-071-105</small></span></a>
+    <button class="thbtn" id="thToggle" aria-pressed="true" type="button"><span>ภาษาไทย: เปิด</span></button>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="../">Home</a>
+      <a href="./week-03.html">Week 3</a>
+      <a href="./week-03-practice.html" aria-current="page">Extra practice</a>
+      <a href="../#weeks">16 weeks</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="phero" aria-labelledby="t">
+  <div class="wrap">
+    <div style="padding-bottom:28px">
+      <div class="unit">WEEK 3 · UNIT 2 · EXTRA PRACTICE</div>
+      <h1 id="t">Skim, Scan &amp; Learn Words</h1>
+      <span class="th">แบบฝึกเพิ่มเติม · การอ่านข้าม การอ่านกวาดสายตา และคำศัพท์ · ฝึกได้หลายครั้ง ไม่เก็บคะแนน</span>
+      <ul class="check" style="color:#E6E9F0">
+        <li>Text B · a short history to skim and scan</li>
+        <li>Text C · a festival timetable: a scanning race</li>
+        <li>Vocabulary · words, context clues and word parts</li>
+      </ul>
+      <p style="color:#E6E9F0;font-size:15px">About 25 minutes. Do one part at a time.<span class="th">ใช้เวลาประมาณ 25 นาที ทำทีละส่วนได้</span></p>
+    </div>
+    <div id="heroPic" aria-hidden="true"></div>
+  </div>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <a href="#textb"><b>B</b>Skim &amp; scan</a>
+    <a href="#textc"><b>C</b>Scanning race</a>
+    <a href="#v1"><b>V1</b>Words</a>
+    <a href="#v2"><b>V2</b>Clues</a>
+    <a href="#v3"><b>V3</b>Word parts</a>
+  </div>
+</nav>
+
+<section class="band" id="textb" aria-labelledby="hb">
+  <div class="wrap">
+    <div class="sec"><span class="chip">Text B</span></div>
+    <h2 id="hb">Skim and scan a history text</h2>
+    <p class="lead">This text is like Reading A. It tells a history in time order.<span class="th">บทอ่านนี้คล้าย Reading A เล่าประวัติเรียงตามปี</span></p>
+    <div class="box strategy"><span class="tab">HOW TO DO IT</span>
+      <p><b>1 · Skim first.</b> Read only the title, the bold headings and the first lines. Then answer Part 1.<span class="th">อ่านข้ามก่อน: ชื่อเรื่อง หัวข้อตัวหนา และประโยคแรก แล้วตอบส่วนที่ 1</span></p>
+      <p><b>2 · Then scan.</b> Ask → Predict → Move → Stop. Answer Part 2.<span class="th">แล้วสแกนตาม 4 ขั้น ตอบส่วนที่ 2</span></p>
+    </div>
+    <article class="article" aria-labelledby="tb">
+      <div class="bar"><span class="pr">TOWN STORIES · HISTORY</span><span>about 200 words · 3 min</span></div>
+      <div class="art" id="artB">
+        <h3 id="tb">How the Wind Valley Kite Festival Began <span class="tag">B</span></h3>
+        <p><span class="ev" id="b0">Wind Valley is a small town between two hills.</span> In March, the wind is strong, and the sky is full of kites. But how did the Kite Festival begin?</p>
+        <h4>A windy town</h4>
+        <p>Long ago, farmers in Wind Valley made kites after the rice harvest. Children flew them in the empty fields. Some kites were small. Some were bigger than a man.</p>
+        <h4>1988: The first kite day</h4>
+        <p><span class="ev" id="b1">A teacher, Mrs. Dara Moon, asked her students to bring their kites to school.</span> <span class="ev" id="b2">About 50 children came.</span> Parents watched and cheered.</p>
+        <h4>1995: A town festival</h4>
+        <p><span class="ev" id="b3">The town council made the kite day a festival.</span> There was a kite parade, a kite race and a prize for the most colourful kite. <span class="ev" id="b4">About 2,000 people came.</span></p>
+        <h4>2003: Visitors from far away</h4>
+        <p><span class="ev" id="b5">A TV station reported the festival. After that, visitors came from other provinces.</span> <span class="ev" id="b6">The town built a new kite field near the river.</span></p>
+        <h4>Today</h4>
+        <p><span class="ev" id="b7">The festival is three days long.</span> People can watch kite shows, join kite-making classes and eat local food. Every kite tells a story about the town and its wind.</p>
+      </div>
+      <div class="made">Made-up text for practice. Wind Valley is not a real place. · ข้อความสมมติเพื่อการฝึก</div>
+    </article>
+    <div class="act" id="bSkim"></div>
+    <div class="act" id="bScan"></div>
+  </div>
+</section>
+
+<section class="band cream" id="textc" aria-labelledby="hc">
+  <div class="wrap">
+    <div class="sec"><span class="chip">Text C</span></div>
+    <h2 id="hc">Scanning race: tap the right row</h2>
+    <p class="lead">Press <b>Start</b>. Read the question. Find the answer fast and <b>tap the row</b> with the answer. Can you beat your time?<span class="th">กด Start อ่านคำถาม หาคำตอบให้เร็ว แล้วแตะแถวที่มีคำตอบ ลองทำให้เร็วขึ้นทุกครั้ง</span></p>
+    <div class="poster">
+      <div class="ph"><div><div class="pr" style="font-size:22px;font-weight:700">Wind Valley Kite Festival 2026</div><div style="color:var(--gold);font:600 15px Prompt">13–15 March · What’s on</div></div><span id="kiteIcon"></span></div>
+      <div class="sched" id="sched" role="list" aria-label="Festival timetable"></div>
+      <div class="made" style="padding:0">Made-up text for practice. · ข้อความสมมติเพื่อการฝึก</div>
+    </div>
+    <div class="act" id="race">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><h3>Scanning race · 7 questions</h3><span class="th">แข่งสแกน 7 ข้อ</span></div>
+        <div style="text-align:right"><div class="timer" id="timer" aria-live="off">0.0 s</div><div class="note" id="best">Best time: –</div></div>
+      </div>
+      <div class="race-q" id="raceQ" aria-live="polite"><div class="big">Ready? Press Start, then scroll up to the timetable.</div><span class="th">พร้อมไหม กด Start แล้วเลื่อนขึ้นไปดูตาราง</span></div>
+      <button class="btn" id="raceBtn" type="button">▶ Start</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="v1" aria-labelledby="hv1">
+  <div class="wrap">
+    <div class="sec"><span class="chip navy">Vocabulary</span><span class="secno">V1</span></div>
+    <h2 id="hv1">Words from Reading A in new sentences</h2>
+    <p class="lead">Choose the best word for each sentence.<span class="th">เลือกคำที่เหมาะกับประโยค · ใช้คำจาก word bank ของ Reading A</span></p>
+    <div class="act" id="vGap"></div>
+  </div>
+</section>
+
+<section class="band cream" id="v2" aria-labelledby="hv2">
+  <div class="wrap">
+    <div class="sec"><span class="chip navy">Vocabulary</span><span class="secno">V2</span></div>
+    <h2 id="hv2">Word Detective: which clue helps?</h2>
+    <p class="lead">Read the sentence. Look at the <b class="tw">orange word</b>. Which clue helps you guess it?<span class="th">อ่านประโยค ดูคำสีส้ม แล้วเลือกว่าคำใบ้แบบไหนช่วยให้เดาความหมายได้ (จาก Unit 1)</span></p>
+    <div class="legend"><span class="clueD">D Definition</span><span class="clueS">S Same meaning</span><span class="clueO">O Opposite</span><span class="clueE">E Example</span><span class="clueW">W Word parts</span></div>
+    <div class="act" id="vClue"></div>
+  </div>
+</section>
+
+<section class="band" id="v3" aria-labelledby="hv3">
+  <div class="wrap">
+    <div class="sec"><span class="chip navy">Vocabulary</span><span class="secno">V3</span></div>
+    <h2 id="hv3">Word parts</h2>
+    <p class="lead">Break the word into parts. What does it mean?<span class="th">แยกส่วนของคำ แล้วเลือกความหมาย · un- re- dis- -er -ful -less -ly</span></p>
+    <div class="act" id="vParts"></div>
+    <div class="summary" id="summary">
+      <span class="av" data-who="detective" data-mood="talk" data-bg="#2C3A5C"></span>
+      <div><div class="pr" style="font-weight:700;font-size:20px">Your stars: <span id="totStars">0</span> / <span id="totMax">0</span></div>
+        <span class="th">ดาว = ตอบถูกตั้งแต่ครั้งแรก · ผลอยู่ในเครื่องของนักศึกษาเท่านั้น ไม่มีการส่งหรือเก็บคะแนน</span>
+        <a class="btn gold" href="./week-03.html" style="margin-top:12px">← Back to Week 3</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pr" style="color:#fff;font-weight:600">English Reading Skills · 21-402-071-105</div>
+    <div>อ.ดร.ศุภรัตน์ วัลกานนท์ · English for Communication · RMUTI Surin · ภาคเรียนที่ 2/2569</div>
+    <div style="margin-top:8px"><a href="./week-03.html">← Week 3</a> · <a href="../">Home</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/characters.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+{
+  const { place, detective, fon, C } = Chars;
+  const kite = (x, y, s, col, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})"><path d="M0 -40 L28 0 L0 46 L-28 0Z" fill="${col}"/><path d="M0 -40 L0 46 M-28 0 L28 0" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M0 46 C10 70 -10 86 6 110" stroke="${C.cream}" stroke-width="2" fill="none"/><path d="M2 66 l8 -5 l-1 9z M0 88 l-8 -4 l2 9z" fill="${C.gold}"/></g>`;
+  document.getElementById('heroPic').innerHTML = `<svg viewBox="0 0 420 260"><circle cx="320" cy="90" r="110" fill="${C.navy2}"/>
+    <path d="M0 230 Q110 170 220 220 T420 200 V260 H0Z" fill="#26324F"/>
+    ${kite(300, 70, 1.1, C.orange, 12)}${kite(380, 120, .7, C.gold, -8)}${kite(230, 40, .6, C.green, 4)}
+    <path d="M300 180 C280 200 200 190 150 205" stroke="${C.cream}" stroke-width="1.5" fill="none" stroke-dasharray="4 4" opacity=".6"/>
+    ${place(detective('talk'), 100, 258, 2.1)}${place(fon('smile'), 190, 258, 1.7, true)}</svg>`;
+  document.getElementById('kiteIcon').innerHTML = `<svg viewBox="-40 -50 80 140">${kite(0, 0, 1, C.gold, 10)}</svg>`;
+
+  const KEY = 'rs-w3-extra';
+  const saved = SiteStore.get(KEY, {});
+  const tally = {};
+  const updateTotal = () => {
+    let s = 0, m = 0; Object.values(tally).forEach(([a, b]) => { s += a; m += b; });
+    document.getElementById('totStars').textContent = s; document.getElementById('totMax').textContent = m;
+  };
+
+  /* Multiple-choice engine. item: { q, o:[options], a:index, why, th, ev? } */
+  const mc = (boxId, cfg) => {
+    const box = document.getElementById(boxId);
+    const render = () => {
+      const st = saved[boxId] || (saved[boxId] = {});
+      box.innerHTML = `<div class="say"><span class="av" style="width:52px;height:52px">${Chars.avatar(cfg.who, 'talk')}</span><div><h3>${cfg.title}</h3><span class="th">${cfg.th}</span></div></div>
+        <div class="prog"><span>⭐ <span data-s>0</span> / ${cfg.items.length}</span><div class="track" aria-hidden="true"><div class="fill"></div></div></div>
+        ${cfg.items.map((it, i) => `<div class="item" data-i="${i}"><div class="q"><span class="num">${i + 1}</span><span>${it.q}</span></div>
+          <div class="opts${cfg.clue ? ' clue' : ''}" role="group" aria-label="Question ${i + 1}">${it.o.map((o, k) => `<button type="button" data-k="${k}" aria-pressed="false"${cfg.clue ? ` class="clue${o}"` : ''}>${o}</button>`).join('')}</div>
+          <div class="fb" aria-live="polite"></div></div>`).join('')}
+        <div class="done"><button class="btn ghost" type="button" data-reset>↻ Try again</button></div>`;
+      const upd = () => {
+        const tried = Object.keys(st).length, s = Object.values(st).filter(v => v.first).length;
+        box.querySelector('[data-s]').textContent = s;
+        box.querySelector('.fill').style.width = (tried / cfg.items.length * 100) + '%';
+        box.querySelector('.done').classList.toggle('show', tried === cfg.items.length);
+        tally[boxId] = [s, cfg.items.length]; updateTotal();
+      };
+      const show = (i, k) => {
+        const it = cfg.items[i], el = box.querySelector(`.item[data-i="${i}"]`), ok = k === it.a;
+        el.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('ok', 'no', 'pop'); });
+        const b = el.querySelector(`button[data-k="${k}"]`); b.setAttribute('aria-pressed', 'true'); b.classList.add(ok ? 'ok' : 'no', 'pop');
+        const fb = el.querySelector('.fb'); fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+        const evTxt = it.ev ? document.getElementById(it.ev)?.textContent : '';
+        fb.innerHTML = ok
+          ? `<span class="v">✓ Yes!</span> ${it.why}<span class="th">${it.th}</span>${evTxt ? `<span class="evq">Evidence: “${evTxt}”</span><button type="button" class="linkbtn" data-ev="${it.ev}">Show me the line in the text ↑</button>` : ''}`
+          : `<span class="v">✗ Not this one. Try again.</span> ${it.hint || 'Read the question again.'}<span class="th">${it.hintTh || 'ยังไม่ใช่ ลองอ่านคำถามอีกครั้ง'}</span>`;
+        return ok;
+      };
+      Object.entries(st).forEach(([i, v]) => show(+i, v.k));
+      box.onclick = e => {
+        const ev = e.target.closest('[data-ev]');
+        if (ev) { const t = document.getElementById(ev.dataset.ev); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 2500); return; }
+        const b = e.target.closest('.opts button');
+        if (b) { const i = +b.closest('.item').dataset.i, k = +b.dataset.k, ok = show(i, k); if (!st[i]) st[i] = { first: ok }; st[i].k = k; SiteStore.set(KEY, saved); upd(); }
+        if (e.target.closest('[data-reset]')) { saved[boxId] = {}; SiteStore.set(KEY, saved); render(); }
+      };
+      upd();
+    };
+    render();
+  };
+
+  // Text B · Part 1 skim
+  mc('bSkim', { who: 'fon', title: 'Part 1 · Skim (90 seconds)', th: 'ส่วนที่ 1 · อ่านข้าม 90 วินาที แล้วตอบ', items: [
+    { q: 'What is the text mainly about?', o: ['How to make a kite', 'The history of the Wind Valley Kite Festival', 'Kite prices in March'], a: 1, why: 'The title and the headings with years tell you it is a history.', th: 'ชื่อเรื่องและหัวข้อที่เป็นปีบอกว่าเป็นเรื่องประวัติ' },
+    { q: 'How is the text organised?', o: ['by places', 'by years (time order)', 'by people'], a: 1, why: 'The bold headings go 1988 → 1995 → 2003 → Today.', th: 'หัวข้อตัวหนาเรียงตามปี' },
+    { q: 'Which part tells you why visitors came from other provinces?', o: ['1988: The first kite day', '1995: A town festival', '2003: Visitors from far away'], a: 2, why: 'The heading “Visitors from far away” matches the question.', th: 'หัวข้อ Visitors from far away ตรงกับคำถาม' }
+  ] });
+
+  // Text B · Part 2 scan
+  mc('bScan', { who: 'detective', title: 'Part 2 · Scan for details', th: 'ส่วนที่ 2 · สแกนหาข้อมูล · คิดก่อนว่าคำตอบหน้าตาแบบไหน', items: [
+    { q: 'How many children came to the first kite day?', o: ['15', '50', '2,000'], a: 1, why: '“How many” → a number. Look under 1988.', th: 'How many ต้องหาตัวเลข ดูใต้หัวข้อ 1988', ev: 'b2', hint: '2,000 is the number for 1995. Look under 1988.', hintTh: '2,000 เป็นของปี 1995 ลองดูใต้หัวข้อ 1988' },
+    { q: 'Who asked the students to bring their kites?', o: ['the town council', 'Mrs. Dara Moon', 'a TV station'], a: 1, why: '“Who” → a name. Look for capital letters.', th: 'Who ต้องหาชื่อคน มองหาตัวพิมพ์ใหญ่', ev: 'b1' },
+    { q: 'When did the kite day become a festival?', o: ['1988', '1995', '2003'], a: 1, why: '“When” → a year. The 1995 part says the council made it a festival.', th: 'When ต้องหาปี', ev: 'b3' },
+    { q: 'How many people came in 1995?', o: ['about 50', 'about 200', 'about 2,000'], a: 2, why: 'Find the heading 1995, then look for a number.', th: 'หาหัวข้อ 1995 แล้วหาตัวเลข', ev: 'b4' },
+    { q: 'Where did the town build a new kite field?', o: ['near the school', 'near the river', 'between two hills'], a: 1, why: '“Where” → a place. Look under 2003.', th: 'Where ต้องหาสถานที่', ev: 'b6', hint: '“Between two hills” is where the town is, not the new field.', hintTh: '“between two hills” คือที่ตั้งเมือง ไม่ใช่สนามใหม่' },
+    { q: 'How long is the festival today?', o: ['one day', 'two days', 'three days'], a: 2, why: 'Look under “Today”.', th: 'ดูใต้หัวข้อ Today', ev: 'b7' }
+  ] });
+
+  // Text C · scanning race
+  const ROWS = [
+    ['Fri 13 Mar', '4:00 p.m.', 'Opening and kite parade', 'Town Hall'],
+    ['Sat 14 Mar', '9:00 a.m. – 12:00 p.m.', 'Kite-making class · 50 baht', 'School Hall'],
+    ['Sat 14 Mar', '2:00 p.m.', 'Kite race for children', 'Kite Field'],
+    ['Sun 15 Mar', '8:00 a.m.', 'Big kite show', 'Kite Field'],
+    ['Sun 15 Mar', '6:00 p.m.', 'Night kites with lights · <span class="free">FREE</span>', 'River Park'],
+    ['Tickets', 'all days', 'Kite Field: 40 baht for adults, free for children under 12', 'Ticket booth'],
+    ['Parking', 'all days', '20 baht a car', 'Behind Town Hall']
+  ];
+  const RQ = [
+    ['What time does the opening start?', 0, 'เปิดงานกี่โมง'],
+    ['How much is the kite-making class?', 1, 'คลาสทำว่าวราคาเท่าไร'],
+    ['Where is the kite race for children?', 2, 'แข่งว่าวเด็กจัดที่ไหน'],
+    ['Which event is free?', 4, 'กิจกรรมไหนฟรี'],
+    ['When is the big kite show?', 3, 'งานแสดงว่าวใหญ่วันไหน'],
+    ['How much is a ticket for an adult?', 5, 'บัตรผู้ใหญ่ราคาเท่าไร'],
+    ['How much is parking?', 6, 'ค่าจอดรถเท่าไร']
+  ];
+  const sched = document.getElementById('sched');
+  sched.innerHTML = ROWS.map(([d, t, e, pl], i) => `<button type="button" class="row" role="listitem" data-r="${i}"><span class="d">${d}</span><span>${t}</span><span class="ev2">${e}</span><span class="pl">📍 ${pl}</span></button>`).join('');
+  const qBox = document.getElementById('raceQ'), btn = document.getElementById('raceBtn'), tEl = document.getElementById('timer'), bEl = document.getElementById('best');
+  let qi = -1, t0 = 0, tick = null, wrong = 0, best = SiteStore.get('rs-w3-race', null);
+  const showBest = () => bEl.textContent = 'Best time: ' + (best ? best.toFixed(1) + ' s' : '–');
+  showBest();
+  const ask = () => {
+    sched.querySelectorAll('.row').forEach(r => r.classList.remove('ok', 'no'));
+    const [q, , th] = RQ[qi];
+    qBox.innerHTML = `<div class="note" style="color:var(--gold)">Question ${qi + 1} / ${RQ.length}</div><div class="big">${q}</div><span class="th">${th} · แตะแถวที่มีคำตอบ</span>`;
+  };
+  btn.addEventListener('click', () => {
+    if (qi === -1 || qi >= RQ.length) {
+      qi = 0; wrong = 0; t0 = performance.now(); clearInterval(tick);
+      tick = setInterval(() => tEl.textContent = ((performance.now() - t0) / 1000).toFixed(1) + ' s', 100);
+      btn.textContent = '↻ Restart'; ask(); sched.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else { qi = -1; btn.click(); }
+  });
+  const pick = tr => {
+    if (qi < 0 || qi >= RQ.length) { qBox.innerHTML = '<div class="big">Press Start first.</div><span class="th">กด Start ก่อน</span>'; return; }
+    const r = +tr.dataset.r;
+    if (r === RQ[qi][1]) {
+      tr.classList.add('ok'); qi++;
+      if (qi >= RQ.length) {
+        clearInterval(tick); const t = (performance.now() - t0) / 1000; tEl.textContent = t.toFixed(1) + ' s';
+        const nb = !best || t < best; if (nb) { best = t; SiteStore.set('rs-w3-race', t); } showBest();
+        qBox.innerHTML = `<div class="big">✓ Finished! ${t.toFixed(1)} seconds${nb ? ' · new best time!' : ''}</div><span class="th">เสร็จแล้ว · แตะผิด ${wrong} ครั้ง · กด Restart เพื่อลองให้เร็วขึ้น</span>`;
+        btn.textContent = '▶ Play again';
+      } else setTimeout(ask, 500);
+    } else {
+      wrong++; tr.classList.add('no'); setTimeout(() => tr.classList.remove('no'), 700);
+    }
+  };
+  sched.addEventListener('click', e => { const tr = e.target.closest('.row'); if (tr) pick(tr); });
+
+  // V1 · gap-fill with Reading A words
+  const blank = '<span style="display:inline-block;min-width:70px;border-bottom:2px solid var(--navy)">&nbsp;</span>';
+  mc('vGap', { who: 'tew', title: 'Fill the gap', th: 'เติมคำในช่องว่าง', items: [
+    { q: `Songkran is a big water ${blank} in April.`, o: ['festival', 'district', 'feast'], a: 0, why: '<b>festival</b> = a special time with events for many people.', th: 'festival = เทศกาล' },
+    { q: `My uncle wants to ${blank} his dog to sit.`, o: ['report', 'train', 'parade'], a: 1, why: '<b>train</b> = teach an animal or a person to do something.', th: 'train = ฝึก' },
+    { q: `Tha Tum is a ${blank} in Surin Province.`, o: ['tourism', 'feast', 'district'], a: 2, why: 'A province has many <b>districts</b>.', th: 'district = อำเภอ' },
+    { q: `Many people walked in the ${blank} with flags and drums.`, o: ['parade', 'tourism', 'district'], a: 0, why: 'People walk together in a <b>parade</b>.', th: 'parade = ขบวนแห่' },
+    { q: `The TV news will ${blank} the football match tonight.`, o: ['train', 'report', 'feast'], a: 1, why: 'The news <b>reports</b> what happens.', th: 'report = รายงานข่าว' },
+    { q: `Beaches and temples bring a lot of ${blank} to Thailand.`, o: ['tourism', 'parade', 'national'], a: 0, why: '<b>tourism</b> = travel and visitors.', th: 'tourism = การท่องเที่ยว' },
+    { q: `Thai is the ${blank} language of Thailand.`, o: ['national', 'district', 'festival'], a: 0, why: '<b>national</b> = for the whole country.', th: 'national = ระดับชาติ' },
+    { q: `After the wedding, we had a big ${blank} with lots of food.`, o: ['report', 'feast', 'train'], a: 1, why: 'A <b>feast</b> is a big meal.', th: 'feast = งานเลี้ยงอาหาร' }
+  ] });
+
+  // V2 · context clues (D S O E W)
+  const tw = w => `<b class="tw">${w}</b>`;
+  const CL = ['D', 'S', 'O', 'E', 'W'];
+  mc('vClue', { who: 'detective', clue: true, title: 'Which clue?', th: 'คำใบ้แบบไหน · D S O E W', items: [
+    { q: `The ${tw('harvest')}, the time when farmers cut and collect rice, is in November.`, o: CL, a: 0, why: '<b>D · Definition.</b> The sentence tells you the meaning after the comma. <b>harvest</b> = การเก็บเกี่ยว', th: 'ประโยคบอกความหมายไว้ตรง ๆ หลังจุลภาค' },
+    { q: `The big kite was ${tw('huge')}. It was very, very big.`, o: CL, a: 1, why: '<b>S · Same meaning.</b> “very, very big” means the same. <b>huge</b> = ใหญ่มาก', th: 'มีคำที่ความหมายเหมือนกันอยู่ใกล้ ๆ' },
+    { q: `The first kite was ${tw('tiny')}, but the second kite was very big.`, o: CL, a: 2, why: '<b>O · Opposite.</b> “but … very big” shows the opposite. <b>tiny</b> = เล็กมาก', th: 'but บอกว่าตรงข้ามกับ very big' },
+    { q: `You can buy ${tw('snacks')}, for example, chips, cookies and fruit.`, o: CL, a: 3, why: '<b>E · Example.</b> “for example” gives examples. <b>snacks</b> = ของว่าง', th: 'for example ให้ตัวอย่าง' },
+    { q: `The old kite string was ${tw('useless')} after the rain.`, o: CL, a: 4, why: '<b>W · Word parts.</b> use + <b>-less</b> (without) = ไม่มีประโยชน์ ใช้ไม่ได้', th: 'แยกคำ use + -less ที่แปลว่า ไม่มี' },
+    { q: `Mrs. Moon is a ${tw('patient')} teacher. She is calm and never angry when students are slow.`, o: CL, a: 1, why: '<b>S · Same meaning.</b> “calm and never angry” explains it. <b>patient</b> = ใจเย็น อดทน', th: 'ประโยคถัดไปอธิบายความหมายเดียวกัน', hint: 'Read the next sentence. Does it say the same thing in other words?', hintTh: 'อ่านประโยคถัดไป พูดเรื่องเดียวกันด้วยคำอื่นหรือไม่' }
+  ] });
+
+  // V3 · word parts (un- re- dis- -er -ful -less -ly)
+  mc('vParts', { who: 'fon', title: 'What does it mean?', th: 'คำนี้แปลว่าอะไร', items: [
+    { q: `${tw('trainer')} = train + -er`, o: ['ผู้ฝึก', 'การฝึก', 'ฝึกอีกครั้ง'], a: 0, why: '<b>-er</b> = a person who does it. A trainer trains animals or people.', th: '-er = คนที่ทำ' },
+    { q: `${tw('colourful')} = colour + -ful`, o: ['ไม่มีสี', 'มีสีสันมาก', 'ทาสีใหม่'], a: 1, why: '<b>-ful</b> = full of. Colourful = full of colours.', th: '-ful = เต็มไปด้วย' },
+    { q: `${tw('unhappy')} = un- + happy`, o: ['มีความสุขมาก', 'ไม่มีความสุข', 'มีความสุขอีกครั้ง'], a: 1, why: '<b>un-</b> = not. Unhappy = not happy.', th: 'un- = ไม่' },
+    { q: `${tw('retell')} = re- + tell`, o: ['เล่าอีกครั้ง', 'ไม่เล่า', 'ผู้เล่า'], a: 0, why: '<b>re-</b> = again. Retell = tell again.', th: 're- = อีกครั้ง' },
+    { q: `${tw('dislike')} = dis- + like`, o: ['ชอบมาก', 'ไม่ชอบ', 'ชอบอีกครั้ง'], a: 1, why: '<b>dis-</b> = not / the opposite. Dislike = not like.', th: 'dis- = ไม่ หรือตรงข้าม' },
+    { q: `${tw('quickly')} = quick + -ly`, o: ['อย่างรวดเร็ว', 'ช้า', 'ความเร็ว'], a: 0, why: '<b>-ly</b> = in this way. Quickly = in a quick way.', th: '-ly = อย่าง… (บอกลักษณะการกระทำ)' },
+    { q: `${tw('homeless')} = home + -less`, o: ['มีบ้านหลายหลัง', 'กลับบ้านอีกครั้ง', 'ไม่มีบ้าน'], a: 2, why: '<b>-less</b> = without. Homeless = without a home.', th: '-less = ไม่มี' }
+  ] });
+}
+</script>
+</body>
+</html>
