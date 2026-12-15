@@ -60,6 +60,11 @@
 .say-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--navy); background: #fff; color: var(--navy); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .say-btn svg { width: 20px; height: 20px; }
 .say-btn:active { background: var(--t-gold); }
+.listen #seek { flex: 1 1 140px; min-height: 44px; accent-color: var(--orange); }
+.listen .tnum { font: 600 15px Prompt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.listen .speeds { display: inline-flex; gap: 6px; }
+.listen .speeds button { min-width: 64px; }
+.listen .speeds button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
 /* flashcards */
 .fc { display: block; width: 100%; min-height: 250px; margin: 12px 0; padding: 22px 18px; border-radius: 20px; border: 0; cursor: pointer; text-align: center; font: inherit; color: inherit; }
 .fc.front { background: var(--navy); color: #fff; box-shadow: 0 6px 0 #0F1628; }
@@ -213,12 +218,13 @@
         <div class="bar"><span class="pr">SURIN STORIES · HISTORY</span><span>about 290 words · 4 min</span></div>
         <div class="strip" id="strip" aria-hidden="true"></div>
         <div class="listen" id="listen">
-          <button class="main" id="play" type="button">▶ Listen</button>
-          <button id="stop" type="button">■ Stop</button>
-          <label style="display:flex;align-items:center;gap:6px;font-size:15px">Speed
-            <select id="rate" style="min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px">
-              <option value="0.7">slow</option><option value="0.85" selected>normal</option><option value="1">fast</option></select></label>
-          <span class="th" style="width:100%">กดฟังเสียงอ่าน (เสียงจากโทรศัพท์ของนักศึกษาเอง)</span>
+          <audio id="aud" preload="metadata" src="../assets/audio/w3-reading-a.mp3"></audio>
+          <button class="main" id="play" type="button" aria-label="Play">▶ Listen</button>
+          <input type="range" id="seek" min="0" max="132" step="0.1" value="0" aria-label="Audio position">
+          <span id="time" class="tnum">0:00 / 2:12</span>
+          <button id="back" type="button" aria-label="Back 10 seconds">↺ 10 s</button>
+          <span class="speeds" role="group" aria-label="Speed"><button type="button" data-rate="0.75" aria-pressed="false">0.75×</button><button type="button" data-rate="1" aria-pressed="true">1×</button></span>
+          <span class="th" style="width:100%">ฟังเสียงบรรยายบทอ่าน อ่านตามไปพร้อมกัน · กด 0.75× ถ้าอยากให้ช้าลง</span>
         </div>
         <div class="art" id="art">
           <h3 id="ra">How the Surin Elephant Festival Began</h3>
@@ -433,34 +439,65 @@
     draw();
   }
 
-  // listen-while-reading (Web Speech API)
+  // listen-while-reading: narrated MP3 first; the phone's own voice only if the file cannot play
   const art = document.getElementById('art');
-  const parts = [...art.querySelectorAll('h3,h4,p')];
-  const synth = window.speechSynthesis;
-  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
-    document.getElementById('listen').innerHTML = '<span class="note">Listening is not available in this browser. Try Chrome or Safari.<span class="th">เบราว์เซอร์นี้ฟังเสียงไม่ได้ ลองเปิดด้วย Chrome หรือ Safari</span></span>';
-  } else {
-    let idx = 0, playing = false, paused = false;
-    const playBtn = document.getElementById('play');
-    const pickVoice = () => (synth.getVoices() || []).find(v => /en[-_](US|GB)/i.test(v.lang)) || null;
-    const clear = () => parts.forEach(p => p.classList.remove('on'));
-    const speak = () => {
-      if (idx >= parts.length) { stop(); return; }
-      clear(); parts[idx].classList.add('on');
-      const u = new SpeechSynthesisUtterance(parts[idx].textContent);
-      u.lang = 'en-US'; const v = pickVoice(); if (v) u.voice = v;
-      u.rate = parseFloat(document.getElementById('rate').value);
-      u.onend = () => { if (playing && !paused) { idx++; speak(); } };
-      synth.speak(u);
-    };
-    const stop = () => { playing = false; paused = false; synth.cancel(); idx = 0; clear(); art.classList.remove('speaking'); playBtn.textContent = '▶ Listen'; };
-    playBtn.addEventListener('click', () => {
-      if (!playing) { playing = true; art.classList.add('speaking'); playBtn.textContent = '❚❚ Pause'; synth.cancel(); speak(); }
-      else if (!paused) { paused = true; synth.pause(); playBtn.textContent = '▶ Resume'; }
-      else { paused = false; synth.resume(); playBtn.textContent = '❚❚ Pause'; }
-    });
-    document.getElementById('stop').addEventListener('click', stop);
-    window.addEventListener('pagehide', () => synth.cancel());
+  const speechFallback = () => {
+    document.getElementById('listen').innerHTML = `<button class="main" id="play" type="button">▶ Listen</button>
+      <button id="stop" type="button">■ Stop</button>
+      <label style="display:flex;align-items:center;gap:6px;font-size:15px">Speed
+        <select id="rate" style="min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px">
+          <option value="0.7">slow</option><option value="0.85" selected>normal</option><option value="1">fast</option></select></label>
+      <span class="th" style="width:100%">เปิดไฟล์เสียงไม่ได้ จึงใช้เสียงจากโทรศัพท์แทน</span>`;
+    const art = document.getElementById('art');
+    const parts = [...art.querySelectorAll('h3,h4,p')];
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      document.getElementById('listen').innerHTML = '<span class="note">Listening is not available in this browser. Try Chrome or Safari.<span class="th">เบราว์เซอร์นี้ฟังเสียงไม่ได้ ลองเปิดด้วย Chrome หรือ Safari</span></span>';
+    } else {
+      let idx = 0, playing = false, paused = false;
+      const playBtn = document.getElementById('play');
+      const pickVoice = () => (synth.getVoices() || []).find(v => /en[-_](US|GB)/i.test(v.lang)) || null;
+      const clear = () => parts.forEach(p => p.classList.remove('on'));
+      const speak = () => {
+        if (idx >= parts.length) { stop(); return; }
+        clear(); parts[idx].classList.add('on');
+        const u = new SpeechSynthesisUtterance(parts[idx].textContent);
+        u.lang = 'en-US'; const v = pickVoice(); if (v) u.voice = v;
+        u.rate = parseFloat(document.getElementById('rate').value);
+        u.onend = () => { if (playing && !paused) { idx++; speak(); } };
+        synth.speak(u);
+      };
+      const stop = () => { playing = false; paused = false; synth.cancel(); idx = 0; clear(); art.classList.remove('speaking'); playBtn.textContent = '▶ Listen'; };
+      playBtn.addEventListener('click', () => {
+        if (!playing) { playing = true; art.classList.add('speaking'); playBtn.textContent = '❚❚ Pause'; synth.cancel(); speak(); }
+        else if (!paused) { paused = true; synth.pause(); playBtn.textContent = '▶ Resume'; }
+        else { paused = false; synth.resume(); playBtn.textContent = '❚❚ Pause'; }
+      });
+      document.getElementById('stop').addEventListener('click', stop);
+      window.addEventListener('pagehide', () => synth.cancel());
+    }
+  };
+  {
+    const aud = document.getElementById('aud'), play = document.getElementById('play'), seek = document.getElementById('seek'), time = document.getElementById('time');
+    if (aud.error || aud.networkState === 3) speechFallback(); // the file failed before this script ran
+    else {
+    const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
+    const show = () => { seek.value = aud.currentTime; time.textContent = `${fmt(aud.currentTime)} / ${fmt(aud.duration || 132)}`; };
+    const setBtn = () => { const on = !aud.paused; play.textContent = on ? '❚❚ Pause' : (aud.currentTime > 0 && !aud.ended ? '▶ Resume' : '▶ Listen'); play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+    aud.addEventListener('loadedmetadata', () => { seek.max = aud.duration; show(); });
+    aud.addEventListener('timeupdate', show);
+    aud.addEventListener('play', setBtn); aud.addEventListener('pause', setBtn);
+    aud.addEventListener('ended', () => { aud.currentTime = 0; show(); setBtn(); });
+    aud.addEventListener('error', speechFallback);
+    play.addEventListener('click', () => { if (aud.paused) aud.play().catch(() => {}); else aud.pause(); });
+    seek.addEventListener('input', () => { aud.currentTime = +seek.value; show(); });
+    document.getElementById('back').addEventListener('click', () => { aud.currentTime = Math.max(0, aud.currentTime - 10); show(); });
+    document.querySelectorAll('.speeds button').forEach(b => b.addEventListener('click', () => {
+      aud.playbackRate = +b.dataset.rate;
+      document.querySelectorAll('.speeds button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    window.addEventListener('pagehide', () => aud.pause());
+    }
   }
 
   // practice activities (self-practice only: nothing is recorded or sent)
