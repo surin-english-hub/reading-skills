@@ -131,3 +131,7 @@
 .preview { white-space: pre-line; background: var(--cream); border-radius: 12px; padding: 14px 16px; margin-top: 14px; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .logo { grid-template-columns: minmax(0, 1fr); } .logo .pic { max-width: 190px; } }
 .uhero .pic { overflow: hidden; }
+/* paragraph numbers for close reading: add class "numbered" to .art */
+.art.numbered { counter-reset: para; }
+.art.numbered p { counter-increment: para; position: relative; padding-left: 30px; margin: 8px 0; }
+.art.numbered p::before { content: counter(para); position: absolute; left: 0; top: .3em; width: 20px; text-align: center; font: 600 14px/1.5 Prompt; color: var(--muted); border-right: 2px solid var(--line); padding-right: 4px; box-sizing: border-box; }

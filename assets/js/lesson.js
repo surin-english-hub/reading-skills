@@ -89,13 +89,15 @@
         <div class="opts ${it.opts ? 'col' : ''}" role="group" aria-label="Question ${i + 1}">${(it.opts || act.opts).map((o, k) => `<button type="button" data-k="${k}" aria-pressed="false">${o}</button>`).join('')}</div>
         <div class="fb" aria-live="polite"></div></div>`).join('')}
       <div class="done"><button class="btn ghost" type="button" data-reset>↻ Try again</button></div>`;
+    // readings with class "numbered" show paragraph numbers, so feedback can name the paragraph
+    const para = id => { const p = $(id) && $(id).closest('.numbered p'); return p ? [...p.closest('.numbered').querySelectorAll('p')].indexOf(p) + 1 : 0; };
     const light = id => { document.querySelectorAll('.ev.lit').forEach(x => x.classList.remove('lit')); const e = $(id); if (e) e.classList.add('lit'); };
     const show = (i, k) => {
       const it = act.items[i], row = box.querySelector(`.item[data-i="${i}"]`), ok = k === it.a;
       row.querySelectorAll('.opts button').forEach(b => { const me = +b.dataset.k === k; b.setAttribute('aria-pressed', String(me)); b.className = me ? (ok ? 'ok pop' : 'no pop') : ''; });
       const fb = row.querySelector('.fb'); fb.className = 'fb show ' + (ok ? 'ok' : 'no');
       fb.innerHTML = (ok ? `<span class="v">✓ Yes!</span> ${it.why}<span class="th">${it.th}</span>` : `<span class="v">✗ Not this one.</span> ${it.hint}<span class="th">${it.hth}</span>`)
-        + (it.ev ? `<a class="see" href="#${it.ev}" data-ev="${it.ev}">${ok ? 'See the sentence' : 'Read it again'} ↑</a>` : '');
+        + (it.ev ? `<a class="see" href="#${it.ev}" data-ev="${it.ev}">${para(it.ev) ? (ok ? 'See paragraph ' : 'Read paragraph ') + para(it.ev) + (ok ? '' : ' again') : ok ? 'See the sentence' : 'Read it again'} ↑</a>` : '');
       return ok;
     };
     const update = () => {

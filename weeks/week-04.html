@@ -189,7 +189,7 @@
       <article class="article" aria-labelledby="tb">
         <div class="bar"><span class="pr">READING B · OUR UNIVERSITY</span><span>about 240 words · 5 min</span></div>
         <div class="listen" data-listen="artB" data-audio=""></div>
-        <div class="art" id="artB">
+        <div class="art numbered" id="artB">
           <h3 id="tb">Symbols of Our University</h3>
           <p>The full name of our university is Rajamangala University of Technology Isan, or RMUTI for short. <span data-nosay>In Thai, it is <span lang="th">มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน</span>, or <span lang="th">มทร.อีสาน</span> for short.</span></p>
           <h4>The royal logo</h4>
@@ -221,7 +221,7 @@
       <article class="article" aria-labelledby="tc">
         <div class="bar"><span class="pr">READING C · OUR CAMPUS</span><span>about 220 words · 5 min</span></div>
         <div class="listen" data-listen="artC" data-audio=""></div>
-        <div class="art" id="artC">
+        <div class="art numbered" id="artC">
           <h3 id="tc">From 30 Students to RMUTI Surin</h3>
           <p>Today, RMUTI Surin is a big campus. But it began as a small farm school.</p>
           <h4>1927–1930 (B.E. 2470–2473): A farm school</h4>
@@ -369,7 +369,7 @@
   Lesson.wordBank($('wb'), W4_WORDS);
   document.querySelectorAll('[data-listen]').forEach(Lesson.listen);
 
-  Lesson.activity($('act1'), { title: 'Activity 1 · For fun or to learn?', th: 'กิจกรรม 1 · ควรอ่านแบบไหน', who: 'fon', opts: ['FOR FUN', 'TO LEARN'], items: [
+  Lesson.activity($('act1'), { title: 'Practice: For fun or to learn?', th: 'แบบฝึก · ควรอ่านแบบไหน', who: 'fon', opts: ['FOR FUN', 'TO LEARN'], items: [
     { q: 'You read an easy love story on the bus.', a: 0, why: 'The story is easy, and you want to enjoy it.', th: 'เรื่องง่ายและอ่านเพื่อความสนุก', hint: 'Do you need to understand every word on the bus?', hth: 'ต้องเข้าใจทุกคำไหม' },
     { q: 'You read the instructions before an exam.', a: 1, why: 'One small word can change your answer, so read every part.', th: 'คำเล็ก ๆ คำเดียวอาจเปลี่ยนคำตอบได้ ต้องอ่านทุกส่วน', hint: 'What happens if you skip a word here?', hth: 'ถ้าข้ามไปหนึ่งคำจะเกิดอะไรขึ้น' },
     { q: 'You read a short class text two times and learn new words from it.', a: 1, why: 'Short text, reading again, learning words: this is intensive reading.', th: 'บทอ่านสั้น อ่านซ้ำ และเรียนคำศัพท์ คือการอ่านแบบเข้มข้น', hint: 'Look at “two times” and “learn new words”.', hth: 'ดูคำว่า two times และ learn new words' },
@@ -378,7 +378,7 @@
     { q: 'You choose a book for your ER Log.', a: 0, why: 'ER means Extensive Reading. Choose something easy that you like.', th: 'ER คือ Extensive Reading เลือกเรื่องง่ายที่ชอบ', hint: 'What does “ER” mean?', hth: 'ER ย่อมาจากอะไร' }
   ] }, 'rs-w4-a1');
 
-  Lesson.activity($('act2'), { title: 'Activity 2 · Read Reading B closely', th: 'กิจกรรม 2 · อ่าน Reading B อย่างละเอียด', who: 'detective', items: [
+  Lesson.activity($('act2'), { title: 'Practice: Read closely', th: 'แบบฝึก · อ่าน Reading B อย่างละเอียด แล้วบอกว่าคำตอบอยู่ย่อหน้าไหน', who: 'detective', items: [
     { q: 'What does the name <b>Rajamangala</b> mean?', opts: ['the crown of the King', 'the blessing of the King', 'the school of the King'], a: 1, ev: 'b0', why: 'Put the two parts together: raja (king) + mangala (blessing).', th: 'ราชมงคล = ราช (พระราชา) + มงคล จึงหมายถึงมงคลแห่งพระราชา', hint: 'The name has two parts. What does “mangala” mean?', hth: 'ชื่อนี้มีสองส่วน คำว่า mangala หมายถึงอะไร' },
     { q: '“It has five petals, and <b>they</b> stand for the five campuses of RMUTI.” What does <b>they</b> mean?', opts: ['the campuses', 'the petals', 'the logos'], a: 1, ev: 'b1', why: '“They” goes back to the last group of things: five petals.', th: 'they อ้างถึงคำนามพหูพจน์ที่อยู่ก่อนหน้า คือ petals', hint: 'Look just before “they”. Which word is plural?', hth: 'ดูคำก่อนหน้า they คำไหนเป็นพหูพจน์' },
     { q: 'What is <b>unity</b>?', opts: ['being together as one', 'being big and strong', 'being orange'], a: 0, ev: 'b2', why: 'The clue is “together in one flower”.', th: 'คำใบ้คือ together in one flower', hint: 'Read the words before “so”. They give the reason.', hth: 'อ่านส่วนที่อยู่ก่อน so ซึ่งเป็นเหตุผล' },
@@ -387,7 +387,7 @@
     { q: 'Which symbols belong <b>only</b> to Surin Campus?', opts: ['the crown and the lotus', 'the African tulip and the colour orange', 'the pink shower and the colour white'], a: 2, ev: 'b5', why: 'These two are under the heading “Surin’s own symbols”. “Own” means they belong to Surin.', th: 'own หมายถึงเป็นของตนเอง', hint: 'Find the heading with the word “own”.', hth: 'หาหัวข้อที่มีคำว่า own' }
   ] }, 'rs-w4-a2');
 
-  Lesson.activity($('act3'), { title: 'Activity 3 · Ask why', th: 'กิจกรรม 3 · อ่าน Reading C แล้วถามว่าทำไม', who: 'ploy', items: [
+  Lesson.activity($('act3'), { title: 'Practice: Ask why', th: 'แบบฝึก · อ่าน Reading C แล้วถามว่า “ทำไม” บอกด้วยว่าคำตอบอยู่ย่อหน้าไหน', who: 'ploy', items: [
     { q: 'How long did people wait from the plan to the first students?', opts: ['one year', 'about three years', 'about ten years'], a: 1, ev: 'c1', why: 'The plan was in 1927. The first students came in 1930.', th: 'วางแผนปี 1927 นักเรียนรุ่นแรกมาปี 1930', hint: 'Find two years: one for the plan, one for the first students.', hth: 'หาปีที่วางแผน และปีที่นักเรียนมาครั้งแรก' },
     { q: 'Why did the school have to move again?', opts: ['The school had too many students.', 'The land was too small for farming.', 'The army needed the land.'], a: 2, ev: 'c2', why: 'The reason comes before “so”.', th: 'เหตุผลอยู่หน้าคำว่า so', hint: 'Find “so”. The reason is in front of it.', hth: 'หาคำว่า so เหตุผลอยู่ข้างหน้า' },
     { q: '“<b>It</b> had only 4 teachers, 30 students and 2 workers.” What does <b>It</b> mean?', opts: ['the school in 1942', 'the army camp', 'the campus today'], a: 0, ev: 'c3', why: '“It” goes back to “the school” in the sentence before.', th: 'It อ้างถึง the school ในประโยคก่อนหน้า', hint: 'Read the sentence before. What is it about?', hth: 'อ่านประโยคก่อนหน้า พูดถึงอะไร' },
