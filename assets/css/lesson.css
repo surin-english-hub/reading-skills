@@ -135,3 +135,4 @@
 .art.numbered { counter-reset: para; }
 .art.numbered p { counter-increment: para; position: relative; padding-left: 30px; margin: 8px 0; }
 .art.numbered p::before { content: counter(para); position: absolute; left: 0; top: .3em; width: 20px; text-align: center; font: 600 14px/1.5 Prompt; color: var(--muted); border-right: 2px solid var(--line); padding-right: 4px; box-sizing: border-box; }
+.people > div { border-top: 1px solid #D9C9A8; padding: 10px 0; margin-top: 8px; } .people > div b { display: block; font-family: Prompt; color: var(--orange); } .people > div p { margin: 4px 0 0; } .people > div + div { margin-top: 0; border-bottom: 1px solid #D9C9A8; }
