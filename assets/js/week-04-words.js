@@ -2,6 +2,7 @@
 window.W4_WORDS = [
   ['symbol', 'n.', '/ˈsɪm.bəl/', 'ซิม-เบิล', 'สัญลักษณ์', 'Surin Campus also has its own <b>symbols</b>.'],
   ['crown', 'n.', '/kraʊn/', 'คราวน์', 'มงกุฎ', 'At the top, there is a royal <b>crown</b>.'],
+  ['blessing', 'n.', '/ˈbles.ɪŋ/', 'เบล็ส-ซิง', 'พร, สิ่งที่เป็นมงคล', 'Our name means “the <b>blessing</b> of the King”.'],
   ['petal', 'n.', '/ˈpet.əl/', 'เพ็ท-เทิล', 'กลีบดอก', 'The open lotus has eight <b>petals</b>.'],
   ['stand for', 'phr. v.', '/ˈstænd fɔːr/', 'สแตนด์-ฟอร์', 'หมายถึง, ใช้แทน', 'They <b>stand for</b> the five campuses of RMUTI.'],
   ['unity', 'n.', '/ˈjuː.nə.ti/', 'ยู-เนอะ-ที', 'ความสามัคคี', 'The petals are together in one flower, so they also show <b>unity</b>.'],

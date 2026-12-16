@@ -59,7 +59,7 @@
     const p = el.querySelector('[data-p]'), r = el.querySelector('[data-r]');
     let i = 0, on = false, run = 0, rate = .9;
     const clear = () => parts.forEach(x => x.classList.remove('on'));
-    const text = x => { const c = x.cloneNode(true); c.querySelectorAll('[lang="th"]').forEach(t => t.remove()); return c.textContent.replace(/\(\s*\)/g, ''); };
+    const text = x => { const c = x.cloneNode(true); c.querySelectorAll('[lang="th"]').forEach(t => t.replaceWith(t.dataset.say || '')); return c.textContent.replace(/\(\s*\)/g, ''); };
     const pause = () => { on = false; run++; speechSynthesis.cancel(); p.textContent = i ? '▶ Resume' : '▶ Listen'; };
     const stop = () => { i = 0; pause(); clear(); art.classList.remove('speaking'); };
     const speak = () => {

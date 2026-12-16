@@ -187,12 +187,14 @@
     </div>
     <div class="read">
       <article class="article" aria-labelledby="tb">
-        <div class="bar"><span class="pr">READING B · OUR UNIVERSITY</span><span>about 190 words · 5 min</span></div>
+        <div class="bar"><span class="pr">READING B · OUR UNIVERSITY</span><span>about 210 words · 5 min</span></div>
         <div class="listen" data-listen="artB" data-audio=""></div>
         <div class="art" id="artB">
           <h3 id="tb">Symbols of Our University</h3>
           <h4>The royal logo</h4>
-          <p>Look at the first logo. Every part has a meaning. At the top, there is a royal <span class="tw">crown</span> with the Thai number nine (<span lang="th">๙</span>). In the centre, there is the royal seal of King Rama IX. He gave us the name “Rajamangala”. Around the seal, there is an open lotus with eight <span class="tw">petals</span>. The petals mean the way to success.</p>
+          <p>Look at the first logo. Every part has a meaning. At the top, there is a royal <span class="tw">crown</span> with the Thai number nine (<span lang="th">๙</span>). In the centre, there is the royal seal of King Rama IX. He gave us the name <span lang="th" data-say="Rajamangala">ราชมงคล</span> in Thai, or “Rajamangala” in English.</p>
+          <p><span class="ev" id="b0"><i>Raja</i> means “king”, and <i>mangala</i> means “<span class="tw">blessing</span>” or “good fortune”. So our name means “the blessing of the King”.</span></p>
+          <p>Around the seal, there is an open lotus with eight <span class="tw">petals</span>. The petals mean the way to success.</p>
           <h4>The flower logo</h4>
           <p>The second logo shows an African tulip flower. This orange flower is the flower of RMUTI. <span class="ev" id="b1">It has five petals, and they <span class="tw">stand for</span> the five campuses of RMUTI.</span> <span class="ev" id="b2">The petals are together in one flower, so they also show <span class="tw">unity</span>.</span></p>
           <p>Next to the flower, five lines make the letter U, for “University”. <span class="ev" id="b3">The lines look like a <i>khaen</i>, a musical instrument from Isan. They show that we are a university of Isan.</span> All the lines go up together.</p>
@@ -376,6 +378,7 @@
   ] }, 'rs-w4-a1');
 
   Lesson.activity($('act2'), { title: 'Activity 2 · Read Reading B closely', th: 'กิจกรรม 2 · อ่าน Reading B อย่างละเอียด', who: 'detective', items: [
+    { q: 'What does the name <b>Rajamangala</b> mean?', opts: ['the crown of the King', 'the blessing of the King', 'the school of the King'], a: 1, ev: 'b0', why: 'Put the two parts together: raja (king) + mangala (blessing).', th: 'ราชมงคล = ราช (พระราชา) + มงคล จึงหมายถึงมงคลแห่งพระราชา', hint: 'The name has two parts. What does “mangala” mean?', hth: 'ชื่อนี้มีสองส่วน คำว่า mangala หมายถึงอะไร' },
     { q: '“It has five petals, and <b>they</b> stand for the five campuses of RMUTI.” What does <b>they</b> mean?', opts: ['the campuses', 'the petals', 'the logos'], a: 1, ev: 'b1', why: '“They” goes back to the last group of things: five petals.', th: 'they อ้างถึงคำนามพหูพจน์ที่อยู่ก่อนหน้า คือ petals', hint: 'Look just before “they”. Which word is plural?', hth: 'ดูคำก่อนหน้า they คำไหนเป็นพหูพจน์' },
     { q: 'What is <b>unity</b>?', opts: ['being together as one', 'being big and strong', 'being orange'], a: 0, ev: 'b2', why: 'The clue is “together in one flower”.', th: 'คำใบ้คือ together in one flower', hint: 'Read the words before “so”. They give the reason.', hth: 'อ่านส่วนที่อยู่ก่อน so ซึ่งเป็นเหตุผล' },
     { q: 'Why do the lines look like a <i>khaen</i>?', opts: ['The university teaches only music.', 'To show that we are a university of Isan.', 'To show the number of students.'], a: 1, ev: 'b3', why: 'The khaen comes from Isan, and the next sentence gives the reason.', th: 'แคนเป็นเครื่องดนตรีอีสาน ประโยคถัดไปบอกเหตุผล', hint: 'Read the sentence after “khaen”. Look for “show that”.', hth: 'อ่านประโยคถัดจาก khaen มองหา show that' },
