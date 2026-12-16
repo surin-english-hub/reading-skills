@@ -27,7 +27,9 @@ assets/js/site.js       Thai on/off toggle, avatars, safe localStorage
 ## Add narrated audio
 
 Put the MP3 in `assets/audio/`, then fill in `data-audio` on that reading, for example
-`<div class="listen" data-listen="artB" data-audio="../assets/audio/w4-reading-b.mp3">`.
+`<div class="listen" data-listen="artB" data-audio="../assets/audio/w4-reading-b.mp3" data-times="0,3.5,…">`.
+`data-times` is optional: the start second of every h3, h4 and p, in order. It lights up each paragraph with the voice.
+If the text or the recording changes, update the times too.
 While it is empty, the page uses the phone's own English voice.
 
 ## Rules for this public site

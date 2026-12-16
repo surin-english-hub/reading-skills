@@ -48,12 +48,44 @@
     draw();
   }
 
-  // <div class="listen" data-listen="textId" data-audio="../assets/audio/x.mp3"></div>
-  // With data-audio: narrated file. Without it: the phone's own English voice.
+  // Narrated MP3 player. data-times = start second of each h3, h4 and p, in order, so the text lights up with the voice.
+  function player(el, art, parts) {
+    const times = (el.dataset.times || '').split(',').filter(Boolean).map(Number), sync = times.length === parts.length;
+    el.innerHTML = `<audio preload="metadata"></audio><button class="main" type="button" data-p>▶ Listen</button>
+      <input type="range" data-k min="0" max="100" step="0.1" value="0" aria-label="Audio position"><span class="tnum" data-t>0:00</span>
+      <button type="button" data-b aria-label="Back 10 seconds">↺ 10 s</button>
+      <span class="speeds" role="group" aria-label="Speed"><button type="button" data-rate="0.75" aria-pressed="false">0.75×</button><button type="button" data-rate="1" aria-pressed="true">1×</button></span>
+      <span class="th" style="width:100%">ฟังและอ่านตามไปพร้อมกัน · กด 0.75× ถ้าอยากให้ช้าลง</span>`;
+    const q = s => el.querySelector(s), a = q('audio'), p = q('[data-p]'), k = q('[data-k]');
+    const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
+    const show = () => {
+      k.value = a.currentTime; q('[data-t]').textContent = `${fmt(a.currentTime)} / ${fmt(a.duration)}`;
+      if (!sync) return;
+      const idx = times.filter(t => t <= a.currentTime).length - 1, lit = !a.paused || a.currentTime > 0;
+      parts.forEach((x, i) => x.classList.toggle('on', lit && i === idx)); art.classList.toggle('speaking', lit);
+    };
+    const btn = () => { p.textContent = !a.paused ? '❚❚ Pause' : a.currentTime > 0 && !a.ended ? '▶ Resume' : '▶ Listen'; };
+    a.addEventListener('loadedmetadata', () => { k.max = a.duration; show(); });
+    a.addEventListener('timeupdate', show); a.addEventListener('play', btn); a.addEventListener('pause', btn);
+    a.addEventListener('ended', () => { a.currentTime = 0; btn(); show(); });
+    a.addEventListener('error', () => { delete el.dataset.audio; parts.forEach(x => x.classList.remove('on')); listen(el); }); // file missing: use the phone's voice
+    p.addEventListener('click', () => {
+      if (!a.paused) return a.pause();
+      stopReading(); stopReading = () => a.pause(); if (canSpeak) speechSynthesis.cancel(); a.play().catch(() => {});
+    });
+    k.addEventListener('input', () => { a.currentTime = +k.value; show(); });
+    q('[data-b]').addEventListener('click', () => { a.currentTime = Math.max(0, a.currentTime - 10); show(); });
+    el.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => { a.playbackRate = +b.dataset.rate; el.querySelectorAll('[data-rate]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+    window.addEventListener('pagehide', () => a.pause());
+    a.src = el.dataset.audio;
+  }
+
+  // <div class="listen" data-listen="textId" data-audio="../assets/audio/x.mp3" data-times="0,3.5,…"></div>
+  // With data-audio: narrated file. Without it, or if the file fails: the phone's own English voice.
   function listen(el) {
     const art = $(el.dataset.listen), parts = [...art.querySelectorAll('h3,h4,p')];
     const note = t => `<span class="th" style="width:100%">${t}</span>`;
-    if (el.dataset.audio) { el.innerHTML = `<audio controls preload="metadata" style="width:100%" src="${el.dataset.audio}"></audio>${note('ฟังเสียงอ่านและอ่านตามไปพร้อมกัน')}`; return; }
+    if (el.dataset.audio) return player(el, art, parts);
     if (!canSpeak) { el.innerHTML = note('เบราว์เซอร์นี้ฟังเสียงไม่ได้ ลองเปิดด้วย Chrome หรือ Safari'); return; }
     el.innerHTML = `<button class="main" type="button" data-p>▶ Listen</button><button type="button" data-s>■ Stop</button><button type="button" data-r aria-pressed="false">Slow</button>${note('เสียงจากโทรศัพท์ของคุณ · กด Slow ถ้าอยากให้ช้าลง')}`;
     const p = el.querySelector('[data-p]'), r = el.querySelector('[data-r]');

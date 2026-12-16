@@ -49,7 +49,7 @@
 .say-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--navy); background: #fff; color: var(--navy); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .say-btn svg { width: 20px; height: 20px; }
 .say-btn:active { background: var(--t-gold); }
-.listen #seek { flex: 1 1 140px; min-height: 44px; accent-color: var(--orange); }
+.listen #seek, .listen [data-k] { flex: 1 1 140px; min-height: 44px; accent-color: var(--orange); }
 .listen .tnum { font: 600 15px Prompt; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .listen .speeds { display: inline-flex; gap: 6px; }
 .listen .speeds button { min-width: 64px; }
@@ -136,3 +136,4 @@
 .art.numbered p { counter-increment: para; position: relative; padding-left: 30px; margin: 8px 0; }
 .art.numbered p::before { content: counter(para); position: absolute; left: 0; top: .3em; width: 20px; text-align: center; font: 600 14px/1.5 Prompt; color: var(--muted); border-right: 2px solid var(--line); padding-right: 4px; box-sizing: border-box; }
 .people > div { border-top: 1px solid #D9C9A8; padding: 10px 0; margin-top: 8px; } .people > div b { display: block; font-family: Prompt; color: var(--orange); } .people > div p { margin: 4px 0 0; } .people > div + div { margin-top: 0; border-bottom: 1px solid #D9C9A8; }
+.art.numbered.speaking p.on { box-shadow: 0 0 0 4px var(--t-gold); }
