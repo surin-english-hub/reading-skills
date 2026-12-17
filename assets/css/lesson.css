@@ -135,5 +135,8 @@
 .art.numbered { counter-reset: para; }
 .art.numbered p { counter-increment: para; position: relative; padding-left: 30px; margin: 8px 0; }
 .art.numbered p::before { content: counter(para); position: absolute; left: 0; top: .3em; width: 20px; text-align: center; font: 600 14px/1.5 Prompt; color: var(--muted); border-right: 2px solid var(--line); padding-right: 4px; box-sizing: border-box; }
-.people > div { border-top: 1px solid #D9C9A8; padding: 10px 0; margin-top: 8px; } .people > div b { display: block; font-family: Prompt; color: var(--orange); } .people > div p { margin: 4px 0 0; } .people > div + div { margin-top: 0; border-bottom: 1px solid #D9C9A8; }
+.people > .person { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid #D9C9A8; padding: 14px 0; margin-top: 8px; }
+.people > .person + .person { margin-top: 0; border-bottom: 1px solid #D9C9A8; margin-bottom: 12px; }
+.person img { flex: none; width: 96px; height: 120px; border-radius: 12px; object-fit: cover; background: #fff; border: 1px solid #D9C9A8; }
+.person > div { min-width: 0; } .nb { white-space: nowrap; } .person b { display: block; font-family: Prompt; line-height: 1.35; color: var(--orange); } .person p { margin: 4px 0 0; }
 .art.numbered.speaking p.on { box-shadow: 0 0 0 4px var(--t-gold); }
